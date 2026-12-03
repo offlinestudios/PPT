@@ -7,7 +7,7 @@
     "build": "node build/generate-landing.cjs",
     "test": "node build/test-landing.cjs && node build/test-passport-booking.cjs",
     "test:review": "node build/test-final-review.cjs",
-    "test:release": "node build/test-release.cjs && node build/test-locations.cjs && node build/test-final-review.cjs && node build/test-booking-loading.cjs && node build/test-map-loading.cjs"
+    "test:release": "node build/test-release.cjs && node build/test-locations.cjs && node build/test-final-review.cjs && node build/test-booking-loading.cjs && node build/test-map-loading.cjs && node build/test-scheduling.cjs"
   },
   "repository": {
     "type": "git",
