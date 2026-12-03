@@ -1,0 +1,52 @@
+/* Shared editorial spacing for the two studio detail pages. */
+.information-page main .location-page{max-width:1200px;padding:40px 32px 80px}
+.location-page .breadcrumbs{margin:0 0 24px;font-size:13px;line-height:1.5;color:#657184}
+.information-page main .location-page h1{max-width:960px;margin:0 0 20px;font-size:clamp(32px,3.6vw,46px);line-height:1.12;letter-spacing:-1.3px}
+.location-page>h1+p{max-width:760px;margin:0;color:#526176}
+.location-page p{margin:0 0 16px;max-width:70ch;line-height:1.65}
+.location-page .location-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:36px;margin:36px 0 0}
+.location-page .location-grid .location-photo{aspect-ratio:4/3;object-fit:cover;object-position:50% 72%;margin:0 0 24px}
+.location-page .location-grid>div>h2{font-size:22px;line-height:1.3;margin:0 0 12px;letter-spacing:-.4px}
+.location-page .location-card{padding:28px;gap:0;border-color:#dce2e9;border-radius:12px;background:#f8fafc}
+.location-page .location-card :is(h2,h3){font-size:24px;line-height:1.25;margin:0 0 16px;letter-spacing:-.5px}
+.location-page .location-tag{display:none}
+.location-page .location-card address{font-size:17px;line-height:1.6;margin:0 0 12px}
+.location-page .location-card p{margin:0 0 16px;color:#526176}
+.location-page .location-card dl{margin:4px 0 24px}
+.location-page .location-card dt{margin:16px 0 4px;font-size:14px;font-weight:650}
+.location-page .location-card dt:first-child{margin-top:0}
+.location-page .location-card dd{margin:0;line-height:1.6;color:#526176}
+.location-page .location-card .location-actions{margin:0;padding:0;gap:12px;align-items:center}
+.location-page>.location-card{margin:48px 0 0;max-width:760px}
+.location-page .studio-photo-guide{margin:56px 0 0;padding:48px 0;clear:both}
+.location-page .studio-photo-intro{gap:48px;margin-bottom:36px}
+.location-page .studio-photo-intro h2{margin:0 0 16px;font-size:30px;line-height:1.2}
+.location-page .studio-photo-intro p{margin:0 0 16px}
+.location-page .studio-photo-guide>h2{margin:0 0 20px;font-size:26px}
+.location-page .arrival-photo-grid{margin-top:0;gap:24px}
+.location-page .studio-photo-guide figcaption{margin-top:14px;line-height:1.55}
+.location-page .location-copy-section{max-width:800px;margin:0;padding:40px 0;border-bottom:1px solid #e1e6ec}
+.location-page .location-copy-section h2{font-size:28px;line-height:1.25;margin:0 0 16px;letter-spacing:-.6px}
+.location-page .location-copy-section p:last-child{margin-bottom:0}
+.location-page .location-copy-section .btn+p{margin-top:16px}
+.location-page details{padding:20px 0;border-bottom:1px solid #e1e6ec}
+.location-page details p{margin:12px 0 0;color:#526176}
+.location-page details summary{line-height:1.5}
+.location-page details+p{margin-top:24px}
+@media(max-width:899px){
+ .information-page main .location-page{padding:28px 20px 48px}
+ .location-page .breadcrumbs{margin-bottom:20px}
+ .location-page .location-grid{grid-template-columns:1fr;gap:28px;margin-top:28px}
+ .location-page .location-card{padding:24px}
+ .location-page .studio-photo-intro{grid-template-columns:1fr 1fr;gap:28px}
+}
+@media(max-width:700px){
+ .information-page main .location-page h1{font-size:32px;letter-spacing:-.8px;margin-bottom:16px}
+ .location-page .location-grid .location-photo{margin-bottom:20px}
+ .location-page .studio-photo-guide{margin-top:36px;padding:32px 0}
+ .location-page .studio-photo-intro{grid-template-columns:1fr;gap:24px;margin-bottom:32px}
+ .location-page .studio-photo-intro h2,.location-page .location-copy-section h2{font-size:26px}
+ .location-page .location-copy-section{padding:32px 0}
+ .location-page>.location-card{margin-top:32px}
+ .location-page .arrival-photo-grid{gap:28px}
+}
