@@ -282,3 +282,8 @@ footer.enterprise-footer{background:#f5f6f8;padding:44px 5% 22px;border-top:1px 
  .map-hero .map-selection .selected-actions{gap:8px}
  .map-hero .map-selection .selected-actions #selected-book,.map-hero .map-selection .selected-actions #selected-directions{font-size:13px;padding:10px 8px}
 }
+
+/* Reserve the map space without flashing the alternate 2D design during startup. */
+.map-enhancement-pending .map-hero .map-viewport{visibility:hidden}
+.map-hero #desktop-map{transition:opacity .35s ease}
+@media(prefers-reduced-motion:reduce){.map-hero #desktop-map{transition:none}}

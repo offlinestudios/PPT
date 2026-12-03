@@ -4,7 +4,7 @@
  document.querySelector('.map-experience').prepend(host);
  let map, loading, dataURL, loadTimer;
  const hero=document.querySelector('.map-hero');
- const fallback=()=>{hero.classList.remove('maplibre-ready');clearTimeout(loadTimer);if(dataURL){URL.revokeObjectURL(dataURL);dataURL=null;}};
+ const fallback=()=>{document.documentElement.classList.remove('map-enhancement-pending');hero.classList.remove('maplibre-ready');clearTimeout(loadTimer);if(dataURL){URL.revokeObjectURL(dataURL);dataURL=null;}};
  async function mapData(){
   const source=desktop.matches?'data/toronto-desktop-fast.geojson':'data/toronto-studios-fast.geojson';
   if(!('DecompressionStream' in window))return source;
@@ -45,7 +45,6 @@
    ]}});
    map.on('load',()=>{
     if (!map) return;
-    clearTimeout(loadTimer);
     if(dataURL){URL.revokeObjectURL(dataURL);dataURL=null;}
     frame();
     [['mccaul',[-79.39045,43.65235]],['carlton',[-79.3810642,43.6613489]]].forEach(([key,coord])=>{
@@ -60,8 +59,13 @@
      pins.push(new maplibregl.Marker({element:label}).setLngLat(coord).addTo(map));
      label.removeAttribute('tabindex');label.removeAttribute('role');label.setAttribute('aria-hidden','true');
     });
-    document.querySelector('.map-hero').classList.add('maplibre-ready');
-    document.dispatchEvent(new CustomEvent('map-ready'));
+    // Reveal only after the fitted camera and building geometry have rendered.
+    map.once('idle',()=>{
+     clearTimeout(loadTimer);
+     hero.classList.add('maplibre-ready');
+     document.documentElement.classList.remove('map-enhancement-pending');
+     document.dispatchEvent(new CustomEvent('map-ready'));
+    });
    });
    map.on('error',()=>{if(map && !map.loaded())fallback();});
    map.getCanvas().addEventListener('webglcontextlost',fallback);
