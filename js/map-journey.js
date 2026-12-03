@@ -19,7 +19,7 @@
   const carlton=studio==='carlton';studioSelect.value=studio;
   document.querySelector('#journey-arrival').textContent=carlton?'27 Carlton St, Unit 507 · Buzz 507':'63 McCaul St · Inside Offline Studios · Walk-ins welcome';
   const next=document.querySelector('#journey-next');next.href='scheduling.html?studio='+studio;next.dataset.bookStudio=studio;next.removeAttribute('aria-disabled');next.textContent='Book an appointment';
-  document.querySelector('#journey-booking-note').textContent='Confirm your service and appointment time in Square.';
+
   document.querySelector('#journey-directions').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(carlton?'27 Carlton St Toronto':'63 McCaul St Toronto');
   document.querySelector('#final-studio').value=studio;const finalBook=document.querySelector('#final-book');finalBook.textContent='Book an appointment';finalBook.href='scheduling.html?studio='+studio;finalBook.dataset.bookStudio=studio;finalBook.removeAttribute('aria-disabled');document.querySelector('#final-booking-note').textContent=(carlton?'Carlton Street':'McCaul Street')+' · Book online with Square.';
   document.querySelector('#journey-status').textContent=(item?item.name+'. ':'')+(carlton?'Carlton Street':'McCaul Street')+' studio selected.';
