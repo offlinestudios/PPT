@@ -86,7 +86,22 @@ ${LINKEDIN_INSIGHT_TAG}
 }
 
 function write(file, html) {
-  fs.writeFileSync(path.join(ROOT, file), html);
+  const dom=new (require('jsdom').JSDOM)(html),d=dom.window.document;
+  require('./apply-site-shell.cjs')(d);
+  if(!['jobs.html','scheduling.html','index.html','contact.html','location.html'].includes(file)){
+    require('../js/studio-content.js')(d);
+    if(!d.querySelector('link[href="css/studio-content.css"]'))d.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="css/studio-content.css">');
+    if(!d.querySelector('script[src="js/studio-content.js"]'))d.body.insertAdjacentHTML('beforeend','<script src="js/studio-content.js"></script>');
+  }
+  if(file==='about.html'){d.body.classList.add('about-page');d.body.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="css/about-polish.css?v=1">');}
+  if(file==='blog.html'){d.body.classList.add('blog-page');d.body.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="css/blog-polish.css?v=1">');}
+  if(/^blog-.+\.html$/.test(file)){d.body.classList.add('article-page');d.body.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="css/article-polish.css?v=2">');}
+  if(file==='reviews.html'){d.body.classList.add('reviews-page');d.body.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="css/reviews-polish.css?v=1">');}
+  const approvedMain=path.join(__dirname,'shared/pages',file);if(fs.existsSync(approvedMain)){d.querySelector('main').innerHTML=fs.readFileSync(approvedMain,'utf8');d.body.classList.add('information-page');d.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="css/information-polish.css">');}
+  require('./apply-remaining-polish.cjs')(d,file);
+  require('./apply-location-seo.cjs')(d,file);
+  require('./finalize-site.cjs')(d);
+  fs.writeFileSync(path.join(ROOT, file), dom.serialize());
 }
 
 let count = 0;

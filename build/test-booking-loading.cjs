@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),{JSDOM}=require('jsdom');const root=path.join(__dirname,'..');
+const dom=new JSDOM(fs.readFileSync(path.join(root,'landing-map.html'),'utf8'),{url:'http://localhost/landing-map.html',runScripts:'outside-only'}),w=dom.window,d=w.document;
+let now=10000,id=0;const timers=new Map();w.Date.now=()=>now;w.setTimeout=(fn,ms)=>{timers.set(++id,{fn,ms});return id};w.clearTimeout=id=>timers.delete(id);
+const dialog=d.querySelector('.appointment-dialog');dialog.showModal=()=>dialog.open=true;dialog.close=()=>{dialog.open=false;dialog.dispatchEvent(new w.Event('close'))};
+w.eval(fs.readFileSync(path.join(root,'js/studio-booking.js'),'utf8'));
+const book=d.querySelector('#selected-book');book.dataset.bookStudio='carlton';book.click();
+let old=dialog.querySelector('iframe');assert.match(old.src,/LV053D3F53X24$/);assert.match(dialog.querySelector('[role=status]').textContent,/Loading/);assert.equal([...timers.values()][0].ms,8000);
+now+=3000;dialog.close();assert.equal(timers.size,0);book.click();assert.equal([...timers.values()][0].ms,5000);[...timers.values()][0].fn();assert.match(dialog.querySelector('[role=status]').textContent,/Still loading/);assert.match(dialog.querySelector('.studio-booking-feedback a').href,/LV053D3F53X24/);
+dialog.close();book.dataset.bookStudio='mccaul';book.click();assert.notEqual(dialog.querySelector('iframe'),old);assert.match(dialog.querySelector('iframe').src,/L7T8SMADNB80P$/);old.dispatchEvent(new w.Event('load'));assert.match(dialog.querySelector('[role=status]').textContent,/Loading/);dialog.querySelector('iframe').dispatchEvent(new w.Event('load'));assert.equal(timers.size,0);assert.equal(dialog.querySelector('[role=status]').textContent,'');dialog.close();
+dom.window.close();console.log('PASS: delayed-load fallback, pending close/reopen, studio switch resets, stale iframe load ignored.');

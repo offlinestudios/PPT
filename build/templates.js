@@ -547,7 +547,7 @@ function areaPage(name) {
   <div class="split">
     <div class="hero-col" style="gap:14px">
       <h1>Passport Photos in ${esc(name)}</h1>
-      <p class="lede">Professional passport, visa and ID photos serving ${esc(name)} and surrounding neighbourhoods — government-compliant, ready in 10 minutes at our 63 McCaul St studio.</p>
+      <p class="lede">Professional passport, visa and ID photos serving ${esc(name)} and surrounding neighbourhoods — government-compliant, ready in 10 minutes at our McCaul Street and Carlton Street studios.</p>
       ${bookBtn('Book Appointment', 'btn-gold')}
     </div>
     <img src="${D.areaImg(name)}" alt="Passport photos near ${esc(name)}, Toronto" loading="lazy">
@@ -559,7 +559,7 @@ function areaPage(name) {
     </div>
     <div class="info-card">
       <span class="ptitle">Getting here from ${esc(name)}</span>
-      <span class="field txt">Our studio at 63 McCaul St is a short trip by TTC, car or foot. St Patrick station (Line 1) and the 505 Dundas and 501 Queen streetcars stop nearby; Green P parking is on McCaul.</span>
+      <span class="field txt">Choose our studio at 63 McCaul St or 27 Carlton St, Unit 507. For McCaul Street, St Patrick station and Green P parking are nearby. For Carlton Street, use the directions below and buzz 507 on arrival.</span>
       <span class="field txt">Walk-ins welcome 7 days a week — most visits take about 10 minutes.</span>
     </div>
   </div>

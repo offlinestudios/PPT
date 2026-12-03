@@ -438,6 +438,17 @@
     }
   }
 
+  // Shared location-aware UI owns rendering; retain the established attribution pipeline.
+  document.addEventListener('ppt:booking-open', function (event) {
+    var detail = event.detail || {};
+    if (!/^https:\/\/square\.site\/appointments\/buyer\/widget\/5fkwsauqjb7usp\/(L7T8SMADNB80P|LV053D3F53X24)$/.test(detail.url || '')) return;
+    SQUARE_SRC = detail.url;
+    trackBookingEntry(detail.surface, detail.surface === 'booking_modal' ? 'open_button_click' : 'studio_selection');
+    if (detail.surface === 'booking_modal' && typeof window.gtag === 'function') {
+      window.gtag('event', 'book_click', {studio: detail.studio, link_url: detail.url});
+    }
+  });
+
   function openBooking(e) {
     if (e) e.preventDefault();
     if (!overlay) return;
@@ -527,6 +538,7 @@
     }
 
     if (!name) return;
+    if (name === 'book_click' && document.querySelector('script[src^="js/studio-booking.js"]') && (link.hasAttribute('data-book') || href.indexOf('scheduling.html') === 0)) return;
     gaEvent(name, {
       link_url: href.slice(0, 200),
       link_text: text,

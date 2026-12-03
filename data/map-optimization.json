@@ -1,0 +1,18 @@
+[
+  {
+    "source": "toronto-studios-3d.geojson",
+    "output": "toronto-studios-fast.geojson",
+    "features": 8264,
+    "beforeBytes": 3299431,
+    "afterBytes": 2653762,
+    "maximumSimplificationMetres": 0.5
+  },
+  {
+    "source": "toronto-3d.geojson",
+    "output": "toronto-desktop-fast.geojson",
+    "features": 26637,
+    "beforeBytes": 10575151,
+    "afterBytes": 8607975,
+    "maximumSimplificationMetres": 0.5
+  }
+]

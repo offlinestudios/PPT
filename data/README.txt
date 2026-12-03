@@ -1,0 +1,2 @@
+Local OpenStreetMap extract, collected 2026-11-30. © OpenStreetMap contributors, ODbL: https://www.openstreetmap.org/copyright
+25750 closed building ways. Multipolygon buildings omitted in this prototype. Heights use OSM height, otherwise levels × 3.2m, otherwise 12m (20520 default estimates). Not surveyed architectural models. Roads and waterfront share the existing geographic map source. Map is bounded to downtown coverage.

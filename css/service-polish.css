@@ -1,0 +1,61 @@
+/* Service content shares the landing page's type, spacing and surfaces. */
+body[data-photo-service]{--font-head:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-body:var(--font-head);--navy:#203a6c;--text:#172b4b;--text-dim:#526176;--border:#dce2e9;--page-bg:#fff;background:#fff;color:#172b4b;font-family:var(--font-body);font-size:16px;line-height:1.6}
+body[data-photo-service] main h1{font-family:var(--font-head);font-size:clamp(36px,4vw,52px);line-height:1.1;letter-spacing:-1.6px;font-weight:700}
+body[data-photo-service] main h2{font-family:var(--font-head);font-size:32px;line-height:1.2;letter-spacing:-.8px;font-weight:700}
+body[data-photo-service] main h3{font-family:var(--font-head);font-size:21px;line-height:1.35;letter-spacing:-.3px;font-weight:650}
+body[data-photo-service] .hero{max-width:1200px;padding:48px 32px 56px;gap:32px;margin:auto}
+body[data-photo-service] .section,body[data-photo-service] .requirements{max-width:1200px;padding:56px 32px;margin-left:auto;margin-right:auto}
+body[data-photo-service] .guided-intro>.eyebrow{display:none}
+body[data-photo-service] .breadcrumbs{margin-bottom:20px;font-size:13px}
+body[data-photo-service] .arrival-info{margin-top:24px;gap:16px;font-size:15px}
+body[data-photo-service] :is(.selector,.review-panel,.card,.press){border:1px solid #dce2e9;border-radius:12px;box-shadow:none;background:#fff;padding:28px}
+body[data-photo-service] .selector h2{font-size:26px;margin:0 0 24px}
+body[data-photo-service] .selector label{font:600 16px/1.5 var(--font-body);margin:22px 0 10px}
+body[data-photo-service] .choices{gap:10px;align-items:stretch}
+body[data-photo-service] .choice{font:500 15px/1.5 var(--font-body);min-height:88px;padding:16px 8px;border:1px solid #c5d0de;border-radius:8px;background:#fff;color:#172b4b;box-shadow:none}
+body[data-photo-service] .choice b{font:700 20px/1.5 var(--font-body)}
+body[data-photo-service] .choice[aria-pressed=true]{border:2px solid #203a6c;background:#edf2f8;padding:15px 7px}
+body[data-photo-service] .choice.best-deal{border-color:#c5d0de;background:#fff}
+body[data-photo-service] .choice.best-deal[aria-pressed=true]{border-color:#203a6c;background:#edf2f8}
+body[data-photo-service] .deal-badge,body[data-photo-service] .choice small{display:none}
+body[data-photo-service] .spec{background:#f5f6f8;border:0;border-radius:8px;padding:16px;font-size:14px;line-height:1.6;margin:20px 0}
+body[data-photo-service] .price-note{font-size:14px;margin:12px 0 0}
+body[data-photo-service] .walkin-option{font-size:14px;margin-top:16px;padding:12px 0;min-height:44px}
+body[data-photo-service] .review-panel h2{font-size:26px}
+body[data-photo-service] .rail-reviews blockquote{font-size:16px;line-height:1.65}
+body[data-photo-service] .review-author{font-size:14px}
+body[data-photo-service] .cards{gap:20px}
+body[data-photo-service] .card p{font-size:16px;line-height:1.65}
+body[data-photo-service] .faq details{padding:22px 0;border:0;border-bottom:1px solid #dce2e9;border-radius:0;margin:0;background:transparent}
+body[data-photo-service] .faq summary{font:600 17px/1.5 var(--font-body)}
+body[data-photo-service] .faq details p{font-size:16px;line-height:1.65}
+body[data-photo-service] .related-services .service-links a{border-radius:8px;box-shadow:none;font-size:15px;padding:16px}
+body[data-photo-service] .closing-cta{background:#f5f6f8;border-radius:12px}
+@media(max-width:700px){
+ body[data-photo-service] .hero{padding:28px 20px 36px;gap:24px}
+ body[data-photo-service] main h1{font-size:32px;line-height:1.15;letter-spacing:-1px}
+ body[data-photo-service] main h2{font-size:28px;line-height:1.2}
+ body[data-photo-service] .section,body[data-photo-service] .requirements{padding:36px 20px}
+ body[data-photo-service] :is(.selector,.review-panel,.card,.press){padding:20px;border-radius:12px}
+ body[data-photo-service] .selector h2,body[data-photo-service] .review-panel h2{font-size:24px;margin-bottom:20px}
+ body[data-photo-service] .choice{min-height:88px;font-size:14px}
+ body[data-photo-service] .choice b{font-size:19px}
+ body[data-photo-service] .arrival-info{margin-top:18px;font-size:14px}
+ body[data-photo-service] .selector .button{min-height:50px}
+ body[data-photo-service] .faq summary{font-size:16px}
+ body[data-photo-service] .sticky{padding:12px 16px;gap:10px;background:#fff;border-top:1px solid #dce2e9;box-shadow:none}
+ body[data-photo-service] .sticky .button{min-height:48px}
+}
+body[data-photo-service] .proof-metrics>div{border-color:#dce2e9}
+@media(max-width:700px){body[data-photo-service] .rail-reviews article:nth-child(n+2){display:none}body[data-photo-service] .review-rail .proof-metrics,body[data-photo-service] .review-rail .press{display:none}body[data-photo-service] .review-rail .retake-proof{margin:16px 0 0;font-size:14px}}
+
+/* Booking asks for the studio only; format prices are informational. */
+body[data-photo-service] .selector [hidden]{display:none!important}
+body[data-photo-service] .booking-price-summary{font-size:16px;line-height:1.7;margin:0 0 24px;color:#172b4b}
+body[data-photo-service] .booking-price-summary span{font-size:14px;color:#526176}
+body[data-photo-service] #included .num{display:none}
+body[data-photo-service] #included .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+body[data-photo-service] #included .card{padding:28px;border:1px solid #dce2e9;background:#fff;box-shadow:none;color:#172b4b}
+body[data-photo-service] #included .card h3{margin:0 0 14px;color:#172b4b}
+body[data-photo-service] #included .card p{margin:0;color:#526176;font:400 16px/1.65 var(--font-body)}
+@media(max-width:700px){body[data-photo-service] #included .cards{grid-template-columns:1fr;gap:16px}body[data-photo-service] #included .card{padding:24px}}

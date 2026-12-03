@@ -627,6 +627,10 @@
       "a": "A neutral expression with a closed mouth is required for most passport and visa photos. We recommend neutral to ensure acceptance for all document types."
     },
     {
+      "q": "Do you take baby, infant, or children’s photos?",
+      "a": "We do not take baby or infant photos. Children’s photos are subject to studio authorization; please contact us before visiting to confirm availability."
+    },
+    {
       "q": "What payment methods do you accept?",
       "a": "All major credit cards (Visa, Mastercard, Amex), debit cards."
     }

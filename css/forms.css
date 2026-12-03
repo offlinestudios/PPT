@@ -1,0 +1,4 @@
+/* Consistent dropdown chevrons with room for both the icon and selected text. */
+html body select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23172b4b' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px 16px;padding-right:48px;padding-left:16px;min-height:50px;border:1px solid #aebbd1;border-radius:8px;font-family:inherit;font-size:16px;color:#172b4b;text-overflow:ellipsis}
+html body select:not([multiple]):not([size]):focus-visible{outline:2px solid #426ba8;outline-offset:3px}
+@media(forced-colors:active){html body select:not([multiple]):not([size]){appearance:auto;background-image:none}}

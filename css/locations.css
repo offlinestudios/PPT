@@ -1,0 +1,14 @@
+
+/* Two-location prototype: explicit studio selection, readable without JS. */
+.location-section{padding:56px 0;background:#edf2fa;scroll-margin-top:100px}
+.location-intro{max-width:720px;margin-bottom:28px}.location-intro h2{font-size:clamp(26px,3vw,38px)}
+.location-intro p,.location-card p,.location-page p,.location-page li{font-size:16px;line-height:1.7}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.location-card{background:white;border:1px solid #ccd6e8;border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.location-card h3{font-size:26px}.location-card p{margin:0}.location-card address{font-style:normal;line-height:1.7}
+.location-tag{font-size:14px;font-weight:700;color:#29477e}.location-card .location-actions{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:12px}
+.location-card .btn,.location-page .btn{font-size:14px;letter-spacing:0;text-transform:none}
+.location-card .textlink{font-size:16px;text-decoration:underline}.location-card dl{width:100%;margin:0}.location-card dt{font-weight:700;margin-top:12px}.location-card dd{margin:4px 0 0;line-height:1.7}
+.prototype-note{background:#fff4cf;color:#493b12;padding:12px 24px;text-align:center;font-size:14px;line-height:1.5}
+.location-page{padding-top:40px;padding-bottom:64px}.location-page h1{font-size:clamp(32px,4vw,48px);margin:24px 0 16px}.location-page h2{margin:30px 0 12px}.location-page .breadcrumbs{font-size:14px}.location-page .location-grid{margin-top:28px}.location-photo{width:100%;height:270px;object-fit:cover;border-radius:12px}.location-page details{background:white;padding:18px;border-bottom:1px solid #ccd6e8}.location-page summary{cursor:pointer;font-weight:700}.location-section a:focus-visible,.location-page a:focus-visible{outline:3px solid #29477e;outline-offset:4px}
+@media(max-width:899px){.location-grid{grid-template-columns:1fr}.location-section{padding:32px 0;order:0}.location-card{padding:22px}.location-section .shell,.location-page.shell{padding-left:20px;padding-right:20px}}

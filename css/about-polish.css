@@ -1,0 +1,22 @@
+/* About page: one aligned content grid and restrained, shared visual language. */
+.about-page main .page{width:100%;max-width:1200px;margin:auto;padding:64px 32px 64px!important;display:block;color:#172b4b}
+.about-page .about-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.about-page .about-eyebrow{font-size:12px;line-height:1.5;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#526176;margin:0 0 16px}
+.about-page main h1{font-size:clamp(36px,4vw,52px);line-height:1.1;letter-spacing:-1.6px;margin:0 0 24px;color:#172b4b;max-width:540px}
+.about-page .about-copy p:not(.about-eyebrow){font-size:16px;line-height:1.7;color:#526176;margin:0 0 16px}
+.about-page .about-copy .about-lead{font-size:20px!important;line-height:1.5!important;color:#172b4b!important;margin-bottom:20px!important}
+.about-page .about-text-link{display:inline-flex;gap:12px;align-items:center;margin-top:8px;min-height:44px;font-weight:650;color:#203a6c;text-underline-offset:4px}
+.about-page .about-sample{margin:0;min-width:0}
+.about-page .about-sample-image{position:relative;aspect-ratio:1.35;overflow:hidden;background:#fff}
+.about-page .about-sample-image img{position:absolute;display:block;width:104%;max-width:none;height:auto;left:-2%;top:-23%}
+.about-page figcaption{font-size:13px;line-height:1.5;color:#526176;text-align:center;margin:16px 0 0}
+.about-page .about-promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:56px 0 0;padding:32px 0;border-top:1px solid #dce2e9;border-bottom:1px solid #dce2e9}
+.about-page .about-promises h2{font-size:19px;line-height:1.4;letter-spacing:-.3px;margin:0 0 12px;color:#172b4b}
+.about-page .about-promises p{font-size:16px;line-height:1.65;margin:0;color:#526176}
+.about-page .about-promises a{color:#203a6c;text-underline-offset:3px}
+.about-page .both-studios{margin:48px 0 0;padding:0;border:0}
+.about-page .both-studios h2{font-size:32px;line-height:1.2;margin:0 0 24px;letter-spacing:-.8px}
+.about-page .both-studio-grid article{padding:28px}
+.about-page .both-actions>*{min-height:50px}
+.about-page .both-studios .both-hours{margin:20px 0 0}
+@media(max-width:800px){.about-page main .page{padding:36px 20px 44px!important}.about-page .about-intro{grid-template-columns:1fr;gap:28px}.about-page main h1{font-size:36px;letter-spacing:-1px}.about-page .about-copy .about-lead{font-size:19px!important}.about-page .about-sample{width:100%;max-width:460px;margin:auto}.about-page .about-promises{grid-template-columns:1fr;gap:24px;margin-top:32px;padding:28px 0}.about-page .about-promises article+article{padding-top:24px;border-top:1px solid #eef0f3}.about-page .both-studios{margin-top:36px}.about-page .both-studios h2{font-size:28px}.about-page .both-studio-grid article{padding:20px}}

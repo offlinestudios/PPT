@@ -1,0 +1,28 @@
+{
+  "source": "OpenStreetMap API 0.6 map extracts",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "license": "ODbL 1.0; produced SVG carries attribution",
+  "projection": "Web Mercator EPSG:3857, zoom 14 tile coordinate origin (4577,5978), 1024\u00d7768",
+  "viewBox": [
+    90,
+    15,
+    850,
+    637.5
+  ],
+  "lake_relation": 1206310,
+  "road_segments": 886,
+  "shoreline_segments": 18,
+  "pins": {
+    "mccaul": {
+      "lat": 43.65235,
+      "lon": -79.39045,
+      "osm_node": 13832441272
+    },
+    "carlton": {
+      "lat": 43.6613489,
+      "lon": -79.3810642,
+      "osm_node": 4035047736
+    }
+  },
+  "note": "Address-point coordinates, not surveyed doorway positions. No hand-drawn geometry. Road centerlines, not widths or lane geometry."
+}

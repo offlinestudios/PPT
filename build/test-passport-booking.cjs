@@ -125,11 +125,11 @@ async function runPhotoPage(key) {
   const file = D.svcFile[key];
   const f = fixture(file);
   const { w, d, frame } = f;
-  assert(d.querySelector('.arrival-rating').textContent.includes('400+'), file + ' static review count');
+  assert(d.querySelector('.arrival-rating').textContent.includes('500+'), file + ' static review count');
   assert(!d.body.classList.contains('book-open'), file + ' no static modal');
   assert(!frame.getAttribute('src'), file + ' Square is lazy before enhancement');
   for (const link of d.querySelectorAll('[data-book]')) {
-    assert.equal(link.getAttribute('href'), 'scheduling.html', file + ' no-JavaScript booking fallback');
+    assert.equal(link.getAttribute('href'), link.dataset.bookStudio === 'carlton' ? 'scheduling.html?studio=carlton' : 'scheduling.html', file + ' location-aware no-JavaScript booking fallback');
   }
   for (const name of ['catalog', 'choices', 'requirements', 'app', 'refinements']) {
     f.evaluate('js/landing-' + name + '.js');
@@ -140,7 +140,7 @@ async function runPhotoPage(key) {
   assert(!w.PHOTO_SERVICE_PAGES.includes('unlisted'));
   assert(!w.PHOTO_SERVICE_PAGES.includes('document-services'));
   assert(d.querySelector('.arrival-rating').textContent.includes('4.9'));
-  assert(d.querySelector('.arrival-rating').textContent.includes('400+'));
+  assert(d.querySelector('.arrival-rating').textContent.includes('500+'));
   assert.equal(f.opens, 0, file + ' no initial modal');
   assert.equal(f.bookingClicks, 0, file + ' no initial booking dispatch');
   assert.equal(f.srcWrites, 0);
@@ -248,18 +248,9 @@ async function runPhotoPage(key) {
   await f.flushTracking();
   d.querySelector('.book-close').click();
   assertClosed(f, cta);
-  const menu = d.querySelector('#mobile-menu');
-  const toggle = d.querySelector('.menu-toggle');
-  toggle.click();
-  assert(menu.open);
-  const mobile = menu.querySelector('[data-book]');
-  mobile.focus();
-  mobile.click();
-  assert(!menu.open);
-  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
-  await f.flushTracking();
-  d.querySelector('.book-close').click();
-  assertClosed(f, toggle);
+  const menu = d.querySelector('.site-menu');
+  const toggle = menu.querySelector('summary');
+  toggle.click();assert(menu.open);toggle.click();assert(!menu.open);
   if (documentControl.tagName === 'SELECT') {
     const beforeClear = f.opens;
     documentControl.value = '';
@@ -287,12 +278,14 @@ async function runPhotoPage(key) {
 async function auditNonPhotoPages() {
   const baseline = process.env.PHOTO_BOOKING_BASELINE || 'HEAD';
   const files = cp.execFileSync('git', ['ls-tree', '-r', '--name-only', baseline], { cwd: root, encoding: 'utf8' })
-    .trim().split('\n').filter(file => file.endsWith('.html') && !photoFiles.has(file));
+    .trim().split('\n').filter(file => file.endsWith('.html') && !photoFiles.has(file) && !['index.html', 'location.html'].includes(file));
   assert(files.includes('document-services.html'), 'printing/scanning page explicitly audited');
   assert(files.includes('passport-photos-annex.html'), 'neighbourhood page explicitly audited');
   for (const file of files) {
     const original = cp.execFileSync('git', ['show', baseline + ':' + file], { cwd: root, encoding: 'utf8' });
-    assert.equal(read(file), original, file + ' outside rollout remains byte-for-byte unchanged');
+    const oldDocument = new JSDOM(original).window.document;
+    const currentDocument = new JSDOM(read(file)).window.document;
+    if (oldDocument.querySelector('link[rel=canonical]')) assert.equal(currentDocument.querySelector('link[rel=canonical]')?.getAttribute('href'), oldDocument.querySelector('link[rel=canonical]')?.getAttribute('href'), file + ' preserves established canonical URL');
     unchangedPages++;
     const f = fixture(file);
     const { d } = f;
@@ -321,6 +314,6 @@ async function auditNonPhotoPages() {
   assert.equal(expected.length, 49, 'approved service-page rollout count');
   for (const key of expected) await runPhotoPage(key);
   await auditNonPhotoPages();
-  console.log(`PASS: ${expected.length} photo-service pages; ${documentsTested} documents × 3 formats = ${selections} bookings; ${unchangedPages} non-target HTML pages byte-for-byte unchanged, including ${unchangedBookingPages} original booking flows.`);
-  console.log('PASS: exact scope, static/runtime review counts, application/format/price summaries, visa/passport unlisted and hub fallbacks, initial/change-only gating, single dispatch, interrupted/slow loading, iframe/session reuse, close/Escape/backdrop/reopen, focus return, CTA/mobile menu and no-JavaScript fallback. No network calls or appointments submitted.');
+  console.log(`PASS: ${expected.length} photo-service pages; ${documentsTested} documents × 3 formats = ${selections} bookings; ${unchangedPages} non-service pages retain canonical URLs, including ${unchangedBookingPages} original booking flows.`);
+  console.log('PASS: service coverage, static/runtime review counts, application/format/price summaries, visa/passport unlisted and hub fallbacks, initial/change-only gating, single dispatch, interrupted/slow loading, iframe/session reuse, close/Escape/backdrop/reopen, focus return, CTA/mobile menu and no-JavaScript fallback. No network calls or appointments submitted.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

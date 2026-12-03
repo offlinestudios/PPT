@@ -19,7 +19,7 @@ for(const [key,item] of Object.entries(catalog)){
  const head=existing.match(/<head[^>]*>([\s\S]*?)<\/head>/i)[1].replace(/<link[^>]+href=["']css\/(?:redesign|landing)\.css[^>]*>/g,'');
  const doc=new JSDOM(read('page.html'),{url:'https://www.passportphototoronto.com/'+item.file,runScripts:'outside-only'});
  const w=doc.window,d=w.document;
- d.head.innerHTML=head+'<link rel="stylesheet" href="css/landing.css?v=6">';
+ d.head.innerHTML=head+'<link rel="stylesheet" href="css/landing.css?v=6"><link rel="stylesheet" href="css/forms.css">';
  d.body.dataset.photoService=key;
  d.querySelectorAll('script').forEach(n=>{if(n.closest('body'))n.remove()});
  d.querySelector('#booking').remove();
@@ -34,6 +34,9 @@ for(const [key,item] of Object.entries(catalog)){
  const tail=existing.slice(existing.lastIndexOf('<script src="js/redesign.js"></script>')+ '<script src="js/redesign.js"></script>'.length).replace(/<\/body>[\s\S]*$/i,'');
  for(const name of Object.keys(scripts))d.body.insertAdjacentHTML('beforeend','<script charset="utf-8" src="js/landing-'+name+'.js?v=13"></script>');
  d.body.insertAdjacentHTML('beforeend','<script src="js/booking-feedback.js?v=4"></script><script src="js/redesign.js"></script>'+tail);
+ require('./apply-site-shell.cjs')(d);
+ require('./apply-location-seo.cjs')(d,item.file);
+ require('./finalize-site.cjs')(d);
  fs.writeFileSync(path.join(root,item.file),doc.serialize().replace(/[ \t]+$/gm,''));w.close();
 }
 console.log('Generated '+Object.keys(catalog).length+' guided photo pages.');
