@@ -11,3 +11,12 @@
 .polished-page .studios .studio-photo-link{display:block;margin:0 0 24px;border-radius:10px;overflow:hidden}
 .polished-page .studios .studio-photo-link img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center}
 .polished-page .studios .studio-details-link{display:inline-block;margin:0 0 24px;font-weight:600;text-underline-offset:4px}
+/* Homepage cards mirror the studio detail pages. */
+.polished-page .studios .studio-card{padding:28px;background:#f8fafc;border:1px solid #dce2e9;border-radius:12px}
+.polished-page .studios .studio-photo-link{margin:0 0 24px;border-radius:12px}
+.polished-page .studios .studio-photo-link img{aspect-ratio:4/3;object-position:50% 72%}
+.polished-page .studios .studio-card h3{font-size:24px;line-height:1.25;letter-spacing:-.5px;margin:0 0 16px}
+.polished-page .studios .studio-card address{font-size:17px;line-height:1.6}
+.polished-page .studios .studio-arrival{font-size:16px;line-height:1.65;color:#526176;margin:12px 0 16px}
+.polished-page .studios .studio-details-link{margin-bottom:24px}
+@media(max-width:700px){.polished-page .studios .studio-card{padding:24px}.polished-page .studios .studio-photo-link{margin-bottom:20px}}
