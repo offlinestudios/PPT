@@ -1,3 +1,5 @@
 .studio-booking-feedback{flex-shrink:0;padding:12px 20px;border-bottom:1px solid #d8e0ec;background:#fff;color:#203b70;font-size:14px;line-height:1.5}.studio-booking-feedback p{margin:0 0 6px}.studio-booking-feedback [role=status]:empty{display:none}.studio-booking-feedback a{color:inherit;text-decoration:underline;text-underline-offset:3px}.studio-booking-feedback .booking-address{font-weight:600}.schedule-location{max-width:640px;margin:24px 0}.schedule-location label{display:block;font-weight:600;margin-bottom:8px}.schedule-location select{width:100%}.schedule-location p{margin:12px 0}.booker{min-width:0}.booker iframe{width:100%;border:0;min-height:660px}@media(max-width:700px){.studio-booking-feedback{padding:12px 16px;font-size:13px}.booker iframe{min-height:620px}}
 
 .schedule-loading{min-height:24px;margin:0 0 12px;color:#526176;font-size:14px;line-height:1.6}.schedule-loading:empty{display:none}
+
+.studio-booking-feedback [role=status]{padding:10px 12px;background:#eef3f9;border-radius:6px;color:#203a6c;font-weight:600}

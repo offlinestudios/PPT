@@ -23,7 +23,7 @@
  function wait(){
   clearTimeout(timer);
   const status=feedback.querySelector('[role=status]');
-  status.textContent=loaded?'':'Loading available appointments…';
+  status.textContent=loaded?'Appointments may take a moment to appear below.':'Loading available appointments… One moment.';
   if(!loaded)timer=setTimeout(()=>{status.textContent='Still loading? Open booking in a new tab.';},Math.max(0,8000-(Date.now()-started)));
  }
  function open(key,trigger){
@@ -37,7 +37,7 @@
    // A new frame prevents late events from the previous studio clearing loading feedback.
    const fresh=frame.cloneNode(false);fresh.removeAttribute('src');frame.replaceWith(fresh);frame=fresh;
    active=key;loaded=false;started=Date.now();frame.title='Book at '+studio.name+' — Square';frame.loading='eager';
-   frame.addEventListener('load',()=>{if(frame!==fresh)return;loaded=true;clearTimeout(timer);feedback.querySelector('[role=status]').textContent='';});
+   frame.addEventListener('load',()=>{if(frame!==fresh)return;loaded=true;clearTimeout(timer);feedback.querySelector('[role=status]').textContent='Appointments may take a moment to appear below.';});
    frame.src=widget(key);
   }
   if(isDialog){if(!modal.open)modal.showModal();document.body.classList.add('appointment-open');}
@@ -72,7 +72,7 @@
    clearTimeout(loadingTimer);status.textContent='Loading available appointments…';
    const fresh=inline.cloneNode(false);fresh.removeAttribute('src');inline.replaceWith(fresh);inline=fresh;
    fresh.title='Book at '+studios[key].name+' — Square';fresh.loading='eager';fresh.setAttribute('aria-busy','true');
-   fresh.addEventListener('load',()=>{if(inline!==fresh)return;clearTimeout(loadingTimer);status.textContent='';fresh.removeAttribute('aria-busy');});
+   fresh.addEventListener('load',()=>{if(inline!==fresh)return;clearTimeout(loadingTimer);status.textContent='Appointments may take a moment to appear below.';fresh.removeAttribute('aria-busy');});
    loadingTimer=setTimeout(()=>{status.textContent='Still loading? Use the link above to open booking in a new tab.';},8000);
    fresh.src=widget(key);const url=new URL(location.href);url.searchParams.set('studio',key);history.replaceState(null,'',url);
    document.dispatchEvent(new CustomEvent('ppt:booking-open',{detail:{studio:key,url:widget(key),surface:'inline_scheduler'}}));
