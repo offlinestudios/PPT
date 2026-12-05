@@ -3,7 +3,7 @@
  'use strict';
  const studios={
   mccaul:{id:'L7T8SMADNB80P',name:'McCaul Street',address:'63 McCaul St, Toronto, ON M5T 2W7'},
-  carlton:{id:'LV053D3F53X24',name:'Carlton Street',address:'27 Carlton St, Unit 507, Toronto, ON M5B 1L4 · Buzz 507'}
+  carlton:{id:'LV053D3F53X24',name:'Carlton Street',address:'27 Carlton St, Unit 507, Toronto, ON M5B 1L4 · Buzz 507 after 5 pm on weekdays and on weekends'}
  };
  const widget=key=>'https://square.site/appointments/buyer/widget/5fkwsauqjb7usp/'+studios[key].id;
  const booking=key=>'https://book.squareup.com/appointments/5fkwsauqjb7usp/location/'+studios[key].id+'/services';

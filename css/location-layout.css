@@ -54,3 +54,21 @@
 .location-page .location-card .location-actions{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.location-page .location-actions .btn{padding:12px 10px;min-width:0;font-size:14px;white-space:nowrap;text-align:center}.location-page .studio-travel{max-width:none;margin-top:40px;border-top:1px solid #e1e6ec}.travel-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}.location-page .travel-grid h3{font-size:18px;line-height:1.4;margin:0 0 12px}.location-page .travel-grid p:last-child{margin-bottom:0}.location-page .studio-travel+.studio-photo-guide{margin-top:0;border-top:0}@media(max-width:700px){.travel-grid{grid-template-columns:1fr;gap:24px}.location-page .studio-travel{margin-top:32px}}
 
 .location-page .location-card .location-actions .btn{display:flex;align-items:center;justify-content:center;min-height:48px;height:48px;line-height:20px;text-align:center;box-sizing:border-box}
+
+/* Booking first, then visual arrival guidance and concise travel choices. */
+.location-page .location-card .studio-price{margin:0 0 18px;color:#172b4b}
+.studio-price strong,.studio-price span{display:block}.studio-price span{font-size:13px;margin-top:4px;color:#526176}
+.location-page .location-card .studio-proof{font-size:13px;margin:14px 0 8px}
+.studio-proof-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin-bottom:22px}
+.location-page .location-card .location-actions{margin-bottom:0}
+.location-page .studio-photo-guide{margin:40px 0 0;padding:32px 0}
+.location-page .studio-photo-intro{margin-bottom:0}
+.location-page .studio-travel{margin-top:0;border-top:0}
+.location-page .travel-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.travel-tile{padding:22px;background:#f8fafc;border:1px solid #dce2e9;border-radius:12px}
+.travel-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#e9eff8;color:#203a6c;font-size:18px;margin-bottom:16px}
+.location-page .travel-grid h3{margin:0 0 8px}.location-page .travel-grid p{font-size:15px;line-height:1.6;margin:0}
+.travel-map-link{display:inline-block;margin-top:22px;font-weight:600;text-underline-offset:4px}
+@media(max-width:899px){.location-page .location-grid>.location-card{grid-row:1}.location-page .location-grid{gap:22px}.location-page .location-grid .location-photo{margin:0}.location-page .travel-grid{grid-template-columns:1fr}.travel-tile{display:grid;grid-template-columns:40px 1fr;column-gap:16px;padding:18px}.travel-icon{grid-row:1/3;margin:0}.location-page .travel-grid p{grid-column:2}}
+@media(max-width:700px){.location-page .arrival-photo-grid{grid-template-columns:1fr;gap:24px}.location-page .arrival-photo-grid figure{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}.location-page .arrival-photo-grid img{aspect-ratio:3/4}.location-page .arrival-photo-grid figcaption{margin:0}.location-page .studio-photo-guide{margin-top:28px}.location-page .studio-photo-intro figure{max-width:100%}}
+.location-page .location-card .location-actions{min-height:48px;height:auto}

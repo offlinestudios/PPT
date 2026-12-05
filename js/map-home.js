@@ -10,7 +10,7 @@
     },
     carlton: {
       name: 'Carlton Street', address: '27 Carlton St, Unit 507, Toronto, ON M5B 1L4',
-      arrival: 'Buzz 507 when you arrive', phone: '(437) 244-3755',
+      arrival: 'Buzz 507 after 5 pm on weekdays and on weekends', phone: '(437) 244-3755',
       telephone: '+14372443755', directions: '27 Carlton St Toronto'
     }
   };
@@ -46,7 +46,7 @@
     for(const action of [book,heroBook]){
       action.href='scheduling.html?studio='+key;action.dataset.bookStudio=key;action.removeAttribute('aria-disabled');action.textContent='Book an appointment';
     }
-    document.querySelector('#booking-availability').textContent=key==='carlton'?'Book online. Buzz 507 when you arrive.':'Book online or walk in during studio hours.';
+    document.querySelector('#booking-availability').textContent=key==='carlton'?'Book online. Buzz 507 after 5 pm on weekdays and on weekends.':'Book online or walk in during studio hours.';
 
     document.querySelector('#selected-call').href = 'tel:' + studio.telephone;
     document.querySelector('#selected-call').textContent = 'Call ' + (key === 'mccaul' ? 'McCaul' : 'Carlton');

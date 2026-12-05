@@ -17,7 +17,7 @@
   document.querySelector('#journey-format').textContent=item?description+' · $'+price+' CAD + tax':'Photos from $24.99 CAD + tax.';
   const req=document.querySelector('#journey-requirements');req.href=item?item.file:'services.html';req.hidden=!item;req.textContent=item?'View '+item.name+' requirements':'Explore photo requirements';
   const carlton=studio==='carlton';studioSelect.value=studio;
-  document.querySelector('#journey-arrival').textContent=carlton?'27 Carlton St, Unit 507 · Buzz 507':'63 McCaul St · Inside Offline Studios · Walk-ins welcome';
+  document.querySelector('#journey-arrival').textContent=carlton?'27 Carlton St, Unit 507 · Buzz 507 after 5 pm on weekdays and on weekends':'63 McCaul St · Inside Offline Studios · Walk-ins welcome';
   const next=document.querySelector('#journey-next');next.href='scheduling.html?studio='+studio;next.dataset.bookStudio=studio;next.removeAttribute('aria-disabled');next.textContent='Book an appointment';
 
   document.querySelector('#journey-directions').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(carlton?'27 Carlton St Toronto':'63 McCaul St Toronto');

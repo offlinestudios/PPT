@@ -9,7 +9,7 @@ module.exports=function(d){
   a.innerHTML=old.innerHTML;a.href='scheduling.html?studio=carlton';a.dataset.book='';a.dataset.bookStudio='carlton';a.setAttribute('aria-label','Book an appointment at Carlton Street');old.replaceWith(a);
  }
  for(const p of d.querySelectorAll('p')){
-  if(/Online booking for Carlton Street is being updated|The Carlton Square booking link is being updated/.test(p.textContent))p.textContent='Book your Carlton Street appointment online. Buzz 507 when you arrive.';
+  if(/Online booking for Carlton Street is being updated|The Carlton Square booking link is being updated/.test(p.textContent))p.textContent='Book your Carlton Street appointment online. Buzz 507 after 5 pm on weekdays and on weekends.';
  }
  const clean=text=>text
   .replace(/Carlton’s online booking is being updated; call \(437\) 244-3755 to ask about your visit\./g,'Book Carlton online through its studio page.')
