@@ -55,7 +55,7 @@
 
 .location-page .location-card .location-actions .btn{display:flex;align-items:center;justify-content:center;min-height:48px;height:48px;line-height:20px;text-align:center;box-sizing:border-box}
 
-/* Booking first, then visual arrival guidance and concise travel choices. */
+/* Clear booking details, visual arrival guidance and concise travel choices. */
 .location-page .location-card .studio-price{margin:0 0 18px;color:#172b4b}
 .studio-price strong,.studio-price span{display:block}.studio-price span{font-size:13px;margin-top:4px;color:#526176}
 .location-page .location-card .studio-proof{font-size:13px;margin:14px 0 8px}
@@ -69,6 +69,13 @@
 .travel-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#e9eff8;color:#203a6c;font-size:18px;margin-bottom:16px}
 .location-page .travel-grid h3{margin:0 0 8px}.location-page .travel-grid p{font-size:15px;line-height:1.6;margin:0}
 .travel-map-link{display:inline-block;margin-top:22px;font-weight:600;text-underline-offset:4px}
-@media(max-width:899px){.location-page .location-grid>.location-card{grid-row:1}.location-page .location-grid{gap:22px}.location-page .location-grid .location-photo{margin:0}.location-page .travel-grid{grid-template-columns:1fr}.travel-tile{display:grid;grid-template-columns:40px 1fr;column-gap:16px;padding:18px}.travel-icon{grid-row:1/3;margin:0}.location-page .travel-grid p{grid-column:2}}
+@media(max-width:899px){.location-page .location-grid>.location-card{grid-row:auto}.location-page .location-grid{gap:22px}.location-page .location-grid .location-photo{margin:0}.location-page .travel-grid{grid-template-columns:1fr}.travel-tile{display:grid;grid-template-columns:40px 1fr;column-gap:16px;padding:18px}.travel-icon{grid-row:1/3;margin:0}.location-page .travel-grid p{grid-column:2}}
 @media(max-width:700px){.location-page .arrival-photo-grid{grid-template-columns:1fr;gap:24px}.location-page .arrival-photo-grid figure{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}.location-page .arrival-photo-grid img{aspect-ratio:3/4}.location-page .arrival-photo-grid figcaption{margin:0}.location-page .studio-photo-guide{margin-top:28px}.location-page .studio-photo-intro figure{max-width:100%}}
 .location-page .location-card .location-actions{min-height:48px;height:auto}
+
+/* Compact studio gallery; keep the room visible before booking on mobile. */
+.location-page .mccaul-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.location-page .mccaul-gallery img{aspect-ratio:4/3;object-fit:cover;object-position:center}
+.location-page .mccaul-gallery figcaption{font-size:13px;margin-top:10px}
+.location-page .mccaul-gallery figcaption strong{font-size:15px}
+@media(max-width:700px){.location-page .mccaul-gallery{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:14px;padding-bottom:12px}.location-page .mccaul-gallery figure{flex:0 0 72%;flex-basis:72%;scroll-snap-align:start}.location-page .location-card{padding:20px}.location-page .location-card dl{padding-top:16px;border-top:1px solid #dce2e9;margin-bottom:0}.location-page .location-card address{font-size:15px}.location-page .location-card :is(h2,h3){font-size:21px;margin-bottom:10px}}
