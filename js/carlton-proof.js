@@ -14,8 +14,8 @@
  for(const [src,alt] of [['studio-scan-1.jpg','Printed photo and stamped back'],['passport-sample-18.jpg','Digital portrait sample'],['passport-sample-19.jpg','Digital portrait sample']]){const img=document.createElement('img');img.src='images/'+src;img.alt=alt;img.loading='lazy';grid.append(img);}content.append(grid);
  }else{
  content.append(paragraph('Reviews of Passport Photo Toronto. These experiences are not specific to the Carlton studio.'));
- if(key==='visa')content.append(paragraph('This customer mentions visa photos generally, rather than a specific US visa application.'));
- for(const review of key==='all'?Object.values(reviews):[reviews[key]]){const item=document.createElement('figure');item.className='proof-review';item.append(paragraph(review.quote,'blockquote'),paragraph(review.name+' · '+review.date,'figcaption'));content.append(item);}
+ if(key==='visa')content.append(paragraph('One customer mentions US visas; the other reviews describe visa photos without specifying a country.'));
+ for(const review of key==='all'?Object.values(reviews).flat():reviews[key]){const item=document.createElement('figure');item.className='proof-review';if(review.category)item.append(paragraph(review.category));item.append(paragraph(review.quote,'blockquote'),paragraph(review.name+' · '+review.date,'figcaption'));content.append(item);}
  }
  dialog.showModal();document.body.classList.add('service-details-open');dialog.querySelector('button').focus();
  }));
