@@ -45,3 +45,5 @@
 
 .carlton-service-card{position:relative}.carlton-service-card .service-flag{display:block;position:absolute;top:18px;left:18px;font-size:20px;line-height:23px}.location-page .carlton-service-card h3{padding-left:30px}
 @media(max-width:600px){.carlton-service-card .service-flag{top:14px;left:16px;font-size:18px}.location-page .carlton-service-card h3{padding-left:28px}}
+
+.carlton-press{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;border-top:1px solid #d7dfeb;margin-top:20px;padding-top:16px}.carlton-press span{font-size:12px;color:#526176}.carlton-press img{width:80px;height:26px;object-fit:contain}.carlton-conversion-page .location-page .location-tag{color:#203a6c;letter-spacing:0;font-size:14px}.carlton-conversion-page .location-page .location-actions .btn{white-space:normal;font-size:13px}
