@@ -30,3 +30,15 @@
 .carlton-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:899px){.carlton-conversion-page .location-page .location-grid{gap:0}.carlton-conversion-page .location-page .location-card{padding:24px}.carlton-conversion-page .location-page .location-grid .location-photo{height:auto;flex:none}.carlton-conversion-page .carlton-visit{gap:20px;margin-top:20px}}
 @media(max-width:600px){.carlton-service-grid{grid-template-columns:1fr}.carlton-service-card{padding:20px;gap:12px}.carlton-service-card .service-flag{display:none}.carlton-conversion-page .location-page .location-card{padding:22px}}
+
+/* Compact service choices: one desktop row, concise mobile rows. */
+.carlton-service-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.carlton-service-card{padding:18px;gap:10px}.carlton-service-card .service-flag{display:none}
+.location-page .carlton-service-card h3{font-size:17px;line-height:1.35;min-height:46px}
+.location-page .service-volume{font-size:13px;font-weight:500;margin:0 0 4px}
+.carlton-service-card .btn{font-size:13px;padding:10px 8px;min-height:56px}
+.service-details-link{font-size:12px;min-height:32px;line-height:1.4}
+.carlton-conversion-page .location-page .carlton-services{margin-top:32px}
+.location-page .carlton-other-services{padding:14px 18px;margin-top:12px}
+@media(max-width:1000px){.carlton-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.carlton-service-card .btn{min-height:48px}}
+@media(max-width:600px){.carlton-service-grid{grid-template-columns:1fr;gap:10px}.carlton-service-card{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 16px}.location-page .carlton-service-card h3{min-height:0;font-size:16px;grid-column:1/-1}.location-page .service-volume{grid-column:1/-1;margin:0 0 4px}.carlton-service-card .btn{grid-column:1;min-height:44px;font-size:12px}.service-details-link{grid-column:2;max-width:100px;min-height:44px}}
