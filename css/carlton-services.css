@@ -42,3 +42,6 @@
 .location-page .carlton-other-services{padding:14px 18px;margin-top:12px}
 @media(max-width:1000px){.carlton-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.carlton-service-card .btn{min-height:48px}}
 @media(max-width:600px){.carlton-service-grid{grid-template-columns:1fr;gap:10px}.carlton-service-card{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 16px}.location-page .carlton-service-card h3{min-height:0;font-size:16px;grid-column:1/-1}.location-page .service-volume{grid-column:1/-1;margin:0 0 4px}.carlton-service-card .btn{grid-column:1;min-height:44px;font-size:12px}.service-details-link{grid-column:2;max-width:100px;min-height:44px}}
+
+.carlton-service-card{position:relative}.carlton-service-card .service-flag{display:block;position:absolute;top:18px;left:18px;font-size:20px;line-height:23px}.location-page .carlton-service-card h3{padding-left:30px}
+@media(max-width:600px){.carlton-service-card .service-flag{top:14px;left:16px;font-size:18px}.location-page .carlton-service-card h3{padding-left:28px}}
