@@ -150,7 +150,7 @@
     var state = readState();
     var pageView = state.pageView || {};
 
-    if (pageView.sessionId !== sessionId) return true;
+    if (pageView.sessionId !== sessionId || pageView.squareBookingUrl !== SQUARE_SRC) return true;
     if (!pageView.sentAt) return true;
 
     return Date.now() - Date.parse(pageView.sentAt) > PAGE_VIEW_TTL_MS;
@@ -333,7 +333,8 @@
         markEvent('pageView', {
           sessionId: sessionId,
           sentAt: payload.captured_at,
-          surface: surface
+          surface: surface,
+          squareBookingUrl: payload.square_booking_url
         });
       }
       return sent;
@@ -343,7 +344,7 @@
   function sendInteraction(sessionId, reason) {
     var state = readState();
 
-    if (state.firstInteraction && state.firstInteraction.sessionId === sessionId) {
+    if (state.firstInteraction && state.firstInteraction.sessionId === sessionId && state.firstInteraction.squareBookingUrl === SQUARE_SRC) {
       return Promise.resolve(false);
     }
 
@@ -356,7 +357,8 @@
         markEvent('firstInteraction', {
           sessionId: sessionId,
           sentAt: payload.captured_at,
-          reason: reason
+          reason: reason,
+          squareBookingUrl: payload.square_booking_url
         });
       }
       return sent;
@@ -370,7 +372,7 @@
   function isSquareOrigin(origin) {
     try {
       var host = new URL(origin).hostname;
-      return host.indexOf('square.site') !== -1 || host.indexOf('squareup.com') !== -1;
+      return host === 'square.site' || host.endsWith('.square.site') || host === 'squareup.com' || host.endsWith('.squareup.com');
     } catch (error) {
       return false;
     }
@@ -383,8 +385,9 @@
     }
 
     var payload = basePayload(sessionId);
-    payload.event = 'square_booking_confirmed';
-    payload.matching_strategy = 'session_id_exact';
+    // An undocumented widget message is a signal, not a verified booking.
+    payload.event = 'square_booking_confirmation_signal';
+    payload.matching_strategy = 'unverified_widget_signal';
     payload.confirmation_source = source;
     payload.confirmation_detail = String(detail || '').slice(0, 300);
     payload.page_url = window.location.href;
@@ -569,6 +572,8 @@
   /* ---- booking confirmation + paid landing page capture ---- */
   window.addEventListener('message', function (event) {
     if (!isSquareOrigin(event.origin)) return;
+    var bookingFrame = document.querySelector('.book-overlay iframe,.appointment-dialog iframe,.booker iframe');
+    if (!bookingFrame || event.source !== bookingFrame.contentWindow) return;
 
     var sessionId = getSessionId();
     var text = '';
@@ -602,15 +607,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var sessionId = getSessionId();
-
-    try {
-      var params = new URLSearchParams(window.location.search || '');
-      if (params.get('ppt_test_booking') === '1') {
-        sendBookingConfirmed(sessionId, 'manual_test', 'ppt_test_booking=1');
-      }
-    } catch (error) {
-      console.warn('Unable to read test booking flag', error);
-    }
 
     if (window.location.pathname.indexOf('scheduling.html') === -1) {
       sendLandingPageView(sessionId);
