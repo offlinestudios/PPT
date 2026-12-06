@@ -14,3 +14,19 @@
 .location-page .carlton-visit h2{font-size:16px;line-height:1.4;margin:0 0 10px}.location-page .carlton-visit p{font-size:14px;line-height:1.7;margin:0;color:#526176}
 .carlton-conversion-page .location-page .studio-photo-guide{margin-top:40px;padding:0 0 40px}
 @media(max-width:899px){.carlton-conversion-page .location-page .location-grid{gap:24px}.carlton-visit{grid-template-columns:1fr;gap:24px;margin-top:32px;padding:24px 0}.carlton-conversion-page .location-page .carlton-services{margin-top:32px}.carlton-other-services summary span{display:block;margin:6px 0 0}.carlton-other-services nav{grid-template-columns:1fr}.location-page .carlton-other-services{padding:18px}.carlton-conversion-page .location-page .studio-photo-guide{margin-top:32px;padding-bottom:32px}}
+
+/* A single aligned studio introduction followed immediately by visit essentials. */
+.carlton-conversion-page .location-page .location-grid{align-items:stretch;gap:0;border:1px solid #d7dfeb;border-radius:16px;overflow:hidden;background:#f8fafc}
+.carlton-conversion-page .location-grid>div:first-child{display:flex;flex-direction:column;background:#fff}
+.carlton-conversion-page .location-page .location-grid .location-photo{border-radius:0;flex:1;min-height:0;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.carlton-conversion-page .location-page .carlton-photo-caption{padding:12px 20px;margin:0;font-size:13px}
+.carlton-conversion-page .location-page .location-card{border:0;border-radius:0;padding:32px;display:flex;flex-direction:column;justify-content:center}
+.carlton-conversion-page .carlton-visit{margin-top:24px;padding:24px 0;gap:28px;border-top:0}
+.carlton-service-card{display:flex;flex-direction:column;align-items:flex-start;padding:24px;border:1px solid #d7dfeb;border-radius:12px;background:#f8fafc;gap:16px;min-width:0}
+.location-page .carlton-service-card h3{margin:0;font-size:20px;line-height:1.3}
+.location-page .service-volume{font-size:16px;font-weight:700;margin:0 0 4px;color:#203a6c}.service-volume small{display:block;font-size:12px;font-weight:400;color:#526176;margin-top:6px}
+.carlton-service-card .btn{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;box-sizing:border-box;font-size:14px;line-height:1.4;padding:12px;text-align:center;white-space:normal;letter-spacing:0;text-transform:none}
+.service-details-link{border:0;background:none;color:#203a6c;padding:0;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer;min-height:32px}
+.carlton-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:899px){.carlton-conversion-page .location-page .location-grid{gap:0}.carlton-conversion-page .location-page .location-card{padding:24px}.carlton-conversion-page .location-page .location-grid .location-photo{height:auto;flex:none}.carlton-conversion-page .carlton-visit{gap:20px;margin-top:20px}}
+@media(max-width:600px){.carlton-service-grid{grid-template-columns:1fr}.carlton-service-card{padding:20px;gap:12px}.carlton-service-card .service-flag{display:none}.carlton-conversion-page .location-page .location-card{padding:22px}}
