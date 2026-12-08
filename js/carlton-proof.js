@@ -11,7 +11,7 @@
  if(key==='samples'){
  content.append(paragraph('Printed and digital examples from our McCaul Street studio.'));
  const grid=document.createElement('div');grid.className='proof-samples';
- for(const [src,alt] of [['studio-scan-1.jpg','Printed photo and stamped back'],['passport-sample-18.jpg','Digital portrait sample'],['passport-sample-19.jpg','Digital portrait sample']]){const img=document.createElement('img');img.src='images/'+src;img.alt=alt;img.loading='lazy';grid.append(img);}content.append(grid);
+ for(const [src,alt] of [['studio-scan-1-delivery.webp','Printed photo and stamped back'],['passport-sample-18-delivery.webp','Digital portrait sample'],['passport-sample-19-delivery.webp','Digital portrait sample']]){const img=document.createElement('img');img.src='images/'+src;img.alt=alt;img.loading='lazy';grid.append(img);}content.append(grid);
  }else{
  content.append(paragraph('Reviews of Passport Photo Toronto. These experiences are not specific to the Carlton studio.'));
  if(key==='visa')content.append(paragraph('One customer mentions US visas; the other reviews describe visa photos without specifying a country.'));

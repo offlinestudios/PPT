@@ -4,7 +4,7 @@
  document.querySelector('.map-experience').prepend(host);
  let map, loading, loadTimer;
  const hero=document.querySelector('.map-hero');
- const fallback=()=>{document.documentElement.classList.remove('map-enhancement-pending');hero.classList.remove('maplibre-ready');clearTimeout(loadTimer);};
+ const fallback=()=>{document.documentElement.classList.remove('map-enhancement-pending');hero.classList.remove('maplibre-ready');clearTimeout(loadTimer);const button=document.querySelector('.map-activate');if(button){button.textContent='Try interactive map again';button.removeAttribute('aria-busy');}};
  function afterBooking(){return new Promise(resolve=>{const dialog=document.querySelector('.appointment-dialog');if(dialog?.open)dialog.addEventListener('close',resolve,{once:true});else resolve();});}
  const pins = [];
  const studioBounds=[[-79.39045,43.65235],[-79.3810642,43.6613489]];
@@ -65,10 +65,12 @@
  }
  let resizeQueued=false,lastWidth=innerWidth;
  window.addEventListener('resize',()=>{if(resizeQueued)return;resizeQueued=true;requestAnimationFrame(()=>{resizeQueued=false;if(!map)return;map.resize();if(innerWidth!==lastWidth){lastWidth=innerWidth;frame();}});});
- // Start the enhancement after content is painted; booking never waits for it.
- let scheduled=false;
- function schedule(){if(scheduled)return;scheduled=true;const launch=()=>afterBooking().then(start);if('requestIdleCallback' in window)requestIdleCallback(launch,{timeout:800});else setTimeout(launch,50);}
- if(performance.getEntriesByType('paint').some(e=>e.name==='first-contentful-paint'))schedule();
- else if('PerformanceObserver' in window){try{const observer=new PerformanceObserver(list=>{if(list.getEntries().some(e=>e.name==='first-contentful-paint')){observer.disconnect();schedule();}});observer.observe({type:'paint',buffered:true});setTimeout(()=>{observer.disconnect();schedule();},1000);}catch{requestAnimationFrame(()=>setTimeout(schedule,50));}}
- else requestAnimationFrame(()=>setTimeout(schedule,50));
+ // The preview and studio links work without WebGL. Load only on explicit activation.
+ const activate=document.querySelector('.map-activate');
+ activate.addEventListener('click',()=>{
+  if(loading||map)return;
+  activate.textContent='Loading interactive map…';activate.setAttribute('aria-busy','true');
+  afterBooking().then(start);
+ });
+ document.addEventListener('map-ready',()=>{activate.removeAttribute('aria-busy');});
 })();

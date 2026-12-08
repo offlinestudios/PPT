@@ -3,11 +3,12 @@ const root=path.join(__dirname,'..'),manifest=require('./image-delivery.json');l
 for(const f of fs.readdirSync(root).filter(f=>f.endsWith('.html'))){
  const d=new JSDOM(fs.readFileSync(path.join(root,f),'utf8')).window.document;
  for(const img of d.querySelectorAll('img[data-original-src]')){
-  const item=manifest[img.dataset.originalSrc];assert(item,f+' image manifest missing');
+  const item=manifest[img.dataset.originalSrc]||{variants:[require('./jpeg-delivery.json')[img.dataset.originalSrc]]};assert(item,f+' image manifest missing');
   for(const v of item.variants)assert(fs.existsSync(path.join(root,v.src)),v.src+' missing');
-  assert.equal(img.getAttribute('srcset'),item.variants.map(v=>`${v.src} ${v.width}w`).join(', '));
+  if(manifest[img.dataset.originalSrc])assert.equal(img.getAttribute('srcset'),item.variants.map(v=>`${v.src} ${v.width}w`).join(', '));
  }
  if(!d.body.classList.contains('unified-site'))continue;
+ d.querySelector('.map-preview')?.remove();
  const original=new JSDOM(cp.execFileSync('git',['show','6786531:'+f],{cwd:root,encoding:'utf8'})).window.document;
  assert.equal(d.body.textContent,original.body.textContent,f+' visible copy or inline behavior changed');
  const links=doc=>[...doc.querySelectorAll('a')].map(a=>[a.textContent,a.getAttribute('href'),a.getAttribute('data-book-studio')]);

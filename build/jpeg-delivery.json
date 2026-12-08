@@ -1,0 +1,898 @@
+{
+  "images/leaside-toronto.jpg": {
+    "src": "images/leaside-toronto-delivery.webp",
+    "width": 860,
+    "height": 573,
+    "originalBytes": 180410,
+    "bytes": 124754
+  },
+  "images/school-id-photo-spec.jpg": {
+    "src": "images/school-id-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 329155,
+    "bytes": 41276
+  },
+  "images/studio-scan-5.jpg": {
+    "src": "images/studio-scan-5-delivery.webp",
+    "width": 1000,
+    "height": 1000,
+    "originalBytes": 122481,
+    "bytes": 32152
+  },
+  "images/passport-sample-15.jpg": {
+    "src": "images/passport-sample-15-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 188462,
+    "bytes": 26418
+  },
+  "images/passport-sample-14.jpg": {
+    "src": "images/passport-sample-14-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 154835,
+    "bytes": 18596
+  },
+  "images/little-italy-toronto.jpg": {
+    "src": "images/little-italy-toronto-delivery.webp",
+    "width": 1200,
+    "height": 900,
+    "originalBytes": 250666,
+    "bytes": 143368
+  },
+  "images/toronto-islands-toronto.jpg": {
+    "src": "images/toronto-islands-toronto-delivery.webp",
+    "width": 1600,
+    "height": 1066,
+    "originalBytes": 569396,
+    "bytes": 413586
+  },
+  "images/studio-scan-4.jpg": {
+    "src": "images/studio-scan-4-delivery.webp",
+    "width": 1000,
+    "height": 1000,
+    "originalBytes": 111758,
+    "bytes": 28358
+  },
+  "images/schengen-visa-photo-sample.jpg": {
+    "src": "images/schengen-visa-photo-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 52327,
+    "bytes": 43470
+  },
+  "images/junction-toronto.jpg": {
+    "src": "images/junction-toronto-delivery.webp",
+    "width": 1600,
+    "height": 810,
+    "originalBytes": 708680,
+    "bytes": 295526
+  },
+  "images/us_passport_spec_fixed.jpg": {
+    "src": "images/us_passport_spec_fixed-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 93886,
+    "bytes": 48192
+  },
+  "images/passport-sample-16.jpg": {
+    "src": "images/passport-sample-16-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 198643,
+    "bytes": 29360
+  },
+  "images/passport-sample-17.jpg": {
+    "src": "images/passport-sample-17-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 150573,
+    "bytes": 17826
+  },
+  "images/studio-scan-7.jpg": {
+    "src": "images/studio-scan-7-delivery.webp",
+    "width": 1000,
+    "height": 1000,
+    "originalBytes": 116513,
+    "bytes": 29622
+  },
+  "images/indian-passport-photo-spec.jpg": {
+    "src": "images/indian-passport-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 320624,
+    "bytes": 42138
+  },
+  "images/offline-website-5.jpg": {
+    "src": "images/offline-website-5-delivery.webp",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 41359,
+    "bytes": 25008
+  },
+  "images/chinese-visa-photo-spec.jpg": {
+    "src": "images/chinese-visa-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 242939,
+    "bytes": 47794
+  },
+  "images/digital-id-photo-spec.jpg": {
+    "src": "images/digital-id-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 329949,
+    "bytes": 45502
+  },
+  "images/work-permit-sample.jpg": {
+    "src": "images/work-permit-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 21464,
+    "bytes": 13390
+  },
+  "images/new-delhi-india-passport-photo-requirements.jpg": {
+    "src": "images/new-delhi-india-passport-photo-requirements-delivery.webp",
+    "width": 1020,
+    "height": 498,
+    "originalBytes": 40741,
+    "bytes": 41766
+  },
+  "images/rosedale-toronto.jpg": {
+    "src": "images/rosedale-toronto-delivery.webp",
+    "width": 1280,
+    "height": 854,
+    "originalBytes": 188020,
+    "bytes": 208736
+  },
+  "images/firearms-pal-license-canada-spec.jpg": {
+    "src": "images/firearms-pal-license-canada-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 341509,
+    "bytes": 44170
+  },
+  "images/chinese-passport-sample.jpg": {
+    "src": "images/chinese-passport-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 32948,
+    "bytes": 23344
+  },
+  "images/canadian-passport-photo-spec.jpg": {
+    "src": "images/canadian-passport-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 94483,
+    "bytes": 51324
+  },
+  "images/mimico-toronto.jpg": {
+    "src": "images/mimico-toronto-delivery.webp",
+    "width": 1280,
+    "height": 853,
+    "originalBytes": 438709,
+    "bytes": 446574
+  },
+  "images/us-green-card-photo-spec.jpg": {
+    "src": "images/us-green-card-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 175429,
+    "bytes": 45802
+  },
+  "images/digital-passport-photo-spec.jpg": {
+    "src": "images/digital-passport-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 329949,
+    "bytes": 45502
+  },
+  "images/etobicoke-toronto.jpg": {
+    "src": "images/etobicoke-toronto-delivery.webp",
+    "width": 1200,
+    "height": 801,
+    "originalBytes": 289437,
+    "bytes": 254112
+  },
+  "images/pr-card-photo-spec.jpg": {
+    "src": "images/pr-card-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 94801,
+    "bytes": 50886
+  },
+  "images/headshot-sample.jpg": {
+    "src": "images/headshot-sample-delivery.webp",
+    "width": 1600,
+    "height": 1280,
+    "originalBytes": 445909,
+    "bytes": 189292
+  },
+  "images/security-license-spec.jpg": {
+    "src": "images/security-license-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 342241,
+    "bytes": 45184
+  },
+  "images/uk-passport-sample.jpg": {
+    "src": "images/uk-passport-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 33123,
+    "bytes": 20936
+  },
+  "images/studio-scan-1.jpg": {
+    "src": "images/studio-scan-1-delivery.webp",
+    "width": 1000,
+    "height": 1000,
+    "originalBytes": 104005,
+    "bytes": 23018
+  },
+  "images/india-flag.jpg": {
+    "src": "images/india-flag-delivery.webp",
+    "width": 1100,
+    "height": 660,
+    "originalBytes": 30064,
+    "bytes": 12252
+  },
+  "images/roncesvalles-toronto.jpg": {
+    "src": "images/roncesvalles-toronto-delivery.webp",
+    "width": 1000,
+    "height": 667,
+    "originalBytes": 243646,
+    "bytes": 228566
+  },
+  "images/us-immigration-photo-spec.jpg": {
+    "src": "images/us-immigration-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 186418,
+    "bytes": 47320
+  },
+  "images/danforth-toronto.jpg": {
+    "src": "images/danforth-toronto-delivery.webp",
+    "width": 1024,
+    "height": 632,
+    "originalBytes": 144085,
+    "bytes": 145340
+  },
+  "images/indian-oci-sample.jpg": {
+    "src": "images/indian-oci-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 34607,
+    "bytes": 24708
+  },
+  "images/passport-sample-female.jpg": {
+    "src": "images/passport-sample-female-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 22530,
+    "bytes": 14180
+  },
+  "images/refugee-travel-document-photo-spec.jpg": {
+    "src": "images/refugee-travel-document-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 342433,
+    "bytes": 45498
+  },
+  "images/digital-passport-sample.jpg": {
+    "src": "images/digital-passport-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 59110,
+    "bytes": 42292
+  },
+  "images/kensington-market-toronto.jpg": {
+    "src": "images/kensington-market-toronto-delivery.webp",
+    "width": 1600,
+    "height": 900,
+    "originalBytes": 574553,
+    "bytes": 398290
+  },
+  "images/liberty-village-toronto.jpg": {
+    "src": "images/liberty-village-toronto-delivery.webp",
+    "width": 1280,
+    "height": 800,
+    "originalBytes": 216861,
+    "bytes": 140314
+  },
+  "images/passport-sample-48.jpg": {
+    "src": "images/passport-sample-48-delivery.webp",
+    "width": 1080,
+    "height": 1350,
+    "originalBytes": 750167,
+    "bytes": 137026
+  },
+  "images/indian-oci-photo-spec.jpg": {
+    "src": "images/indian-oci-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 193340,
+    "bytes": 48182
+  },
+  "images/indian-ppc-photo-spec.jpg": {
+    "src": "images/indian-ppc-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 312471,
+    "bytes": 40260
+  },
+  "images/parkdale-toronto.jpg": {
+    "src": "images/parkdale-toronto-delivery.webp",
+    "width": 770,
+    "height": 375,
+    "originalBytes": 249467,
+    "bytes": 114768
+  },
+  "images/passport-sample-man.jpg": {
+    "src": "images/passport-sample-man-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 43665,
+    "bytes": 30548
+  },
+  "images/us-passport-sample.jpg": {
+    "src": "images/us-passport-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 21216,
+    "bytes": 13234
+  },
+  "images/international-drivers-permit-spec.jpg": {
+    "src": "images/international-drivers-permit-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 341358,
+    "bytes": 43948
+  },
+  "images/uk-passport-photo-specifications.jpg": {
+    "src": "images/uk-passport-photo-specifications-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 339100,
+    "bytes": 43926
+  },
+  "images/passport-scan-sample.jpg": {
+    "src": "images/passport-scan-sample-delivery.webp",
+    "width": 900,
+    "height": 450,
+    "originalBytes": 22153,
+    "bytes": 14610
+  },
+  "images/midtown-toronto.jpg": {
+    "src": "images/midtown-toronto-delivery.webp",
+    "width": 862,
+    "height": 592,
+    "originalBytes": 124759,
+    "bytes": 74100
+  },
+  "images/chinatown-toronto.jpg": {
+    "src": "images/chinatown-toronto-delivery.webp",
+    "width": 800,
+    "height": 533,
+    "originalBytes": 121013,
+    "bytes": 137920
+  },
+  "images/fort-york-toronto.jpg": {
+    "src": "images/fort-york-toronto-delivery.webp",
+    "width": 1600,
+    "height": 1067,
+    "originalBytes": 438204,
+    "bytes": 363028
+  },
+  "images/leslieville-toronto.jpg": {
+    "src": "images/leslieville-toronto-delivery.webp",
+    "width": 1280,
+    "height": 854,
+    "originalBytes": 314071,
+    "bytes": 279590
+  },
+  "images/indian-visa-photo-spec.jpg": {
+    "src": "images/indian-visa-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 361491,
+    "bytes": 44954
+  },
+  "images/passport-sample-81.jpg": {
+    "src": "images/passport-sample-81-delivery.webp",
+    "width": 1080,
+    "height": 1350,
+    "originalBytes": 515025,
+    "bytes": 69908
+  },
+  "images/canadian-citizenship-sample.jpg": {
+    "src": "images/canadian-citizenship-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 21664,
+    "bytes": 13474
+  },
+  "images/chinese-visa-sample.jpg": {
+    "src": "images/chinese-visa-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 21522,
+    "bytes": 13204
+  },
+  "images/trinity-bellwoods-toronto.jpg": {
+    "src": "images/trinity-bellwoods-toronto-delivery.webp",
+    "width": 1200,
+    "height": 675,
+    "originalBytes": 172285,
+    "bytes": 177868
+  },
+  "images/passport-sample-68.jpg": {
+    "src": "images/passport-sample-68-delivery.webp",
+    "width": 1080,
+    "height": 1350,
+    "originalBytes": 577169,
+    "bytes": 82012
+  },
+  "images/security-garud-license-photo-spec.jpg": {
+    "src": "images/security-garud-license-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 342241,
+    "bytes": 45184
+  },
+  "images/financial-district-toronto.jpg": {
+    "src": "images/financial-district-toronto-delivery.webp",
+    "width": 1500,
+    "height": 844,
+    "originalBytes": 543880,
+    "bytes": 518174
+  },
+  "images/st-lawrence-market-toronto.jpg": {
+    "src": "images/st-lawrence-market-toronto-delivery.webp",
+    "width": 1600,
+    "height": 1015,
+    "originalBytes": 699693,
+    "bytes": 284846
+  },
+  "images/student-visa-photo-spec.jpg": {
+    "src": "images/student-visa-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 323285,
+    "bytes": 41572
+  },
+  "images/study-permit-canada-photo-spec.jpg": {
+    "src": "images/study-permit-canada-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 332350,
+    "bytes": 43524
+  },
+  "images/passport-sample-51.jpg": {
+    "src": "images/passport-sample-51-delivery.webp",
+    "width": 1080,
+    "height": 1350,
+    "originalBytes": 617876,
+    "bytes": 89636
+  },
+  "images/passport-sample-50.jpg": {
+    "src": "images/passport-sample-50-delivery.webp",
+    "width": 1080,
+    "height": 1350,
+    "originalBytes": 438326,
+    "bytes": 49092
+  },
+  "images/passport-sample-44.jpg": {
+    "src": "images/passport-sample-44-delivery.webp",
+    "width": 1080,
+    "height": 1350,
+    "originalBytes": 713578,
+    "bytes": 119536
+  },
+  "images/annex-toronto.jpg": {
+    "src": "images/annex-toronto-delivery.webp",
+    "width": 1200,
+    "height": 900,
+    "originalBytes": 286624,
+    "bytes": 260138
+  },
+  "images/high-park-toronto.jpg": {
+    "src": "images/high-park-toronto-delivery.webp",
+    "width": 783,
+    "height": 492,
+    "originalBytes": 166815,
+    "bytes": 211584
+  },
+  "images/passport-scan-sample-square.jpg": {
+    "src": "images/passport-scan-sample-square-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 16197,
+    "bytes": 12954
+  },
+  "images/corktown-toronto.jpg": {
+    "src": "images/corktown-toronto-delivery.webp",
+    "width": 1000,
+    "height": 667,
+    "originalBytes": 144050,
+    "bytes": 201898
+  },
+  "images/bloor-west-toronto.jpg": {
+    "src": "images/bloor-west-toronto-delivery.webp",
+    "width": 580,
+    "height": 360,
+    "originalBytes": 46338,
+    "bytes": 64300
+  },
+  "images/green-card-sample.jpg": {
+    "src": "images/green-card-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 34669,
+    "bytes": 23772
+  },
+  "images/canadian-pr-card-sample.jpg": {
+    "src": "images/canadian-pr-card-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 45201,
+    "bytes": 25308
+  },
+  "images/rosedale-toronto.jpeg": {
+    "src": "images/rosedale-toronto-delivery.webp",
+    "width": 1280,
+    "height": 854,
+    "originalBytes": 188020,
+    "bytes": 208736
+  },
+  "images/photo-servicers-immigration-medicals.jpg": {
+    "src": "images/photo-servicers-immigration-medicals-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 334217,
+    "bytes": 43324
+  },
+  "images/headshot-gallery-2.jpg": {
+    "src": "images/headshot-gallery-2-delivery.webp",
+    "width": 1067,
+    "height": 1600,
+    "originalBytes": 434003,
+    "bytes": 87954
+  },
+  "images/work-permit-canada-photo-spec.jpg": {
+    "src": "images/work-permit-canada-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 337200,
+    "bytes": 44684
+  },
+  "images/entertainment-district-toronto.jpg": {
+    "src": "images/entertainment-district-toronto-delivery.webp",
+    "width": 1600,
+    "height": 900,
+    "originalBytes": 402906,
+    "bytes": 272824
+  },
+  "images/forest-hill-toronto.jpg": {
+    "src": "images/forest-hill-toronto-delivery.webp",
+    "width": 1280,
+    "height": 960,
+    "originalBytes": 190543,
+    "bytes": 251448
+  },
+  "images/passport-sample-20.jpg": {
+    "src": "images/passport-sample-20-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 186522,
+    "bytes": 27232
+  },
+  "images/passport-sample-21.jpg": {
+    "src": "images/passport-sample-21-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 158303,
+    "bytes": 20032
+  },
+  "images/old-town-toronto.jpg": {
+    "src": "images/old-town-toronto-delivery.webp",
+    "width": 1600,
+    "height": 900,
+    "originalBytes": 453942,
+    "bytes": 333878
+  },
+  "images/toronto.jpg": {
+    "src": "images/toronto-delivery.webp",
+    "width": 1600,
+    "height": 1068,
+    "originalBytes": 394620,
+    "bytes": 184160
+  },
+  "images/canadian-citizenship-photo-spec.jpg": {
+    "src": "images/canadian-citizenship-photo-spec-delivery.webp",
+    "width": 800,
+    "height": 1200,
+    "originalBytes": 59331,
+    "bytes": 33314
+  },
+  "images/headshot-gallery-1.jpg": {
+    "src": "images/headshot-gallery-1-delivery.webp",
+    "width": 1600,
+    "height": 1280,
+    "originalBytes": 394222,
+    "bytes": 163802
+  },
+  "images/study-permit-sample.jpg": {
+    "src": "images/study-permit-sample-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 46338,
+    "bytes": 37622
+  },
+  "images/harbourfront-toronto.jpg": {
+    "src": "images/harbourfront-toronto-delivery.webp",
+    "width": 1600,
+    "height": 900,
+    "originalBytes": 589893,
+    "bytes": 395422
+  },
+  "images/beaches-toronto.jpg": {
+    "src": "images/beaches-toronto-delivery.webp",
+    "width": 1000,
+    "height": 667,
+    "originalBytes": 127522,
+    "bytes": 159974
+  },
+  "images/passport-sample-23.jpg": {
+    "src": "images/passport-sample-23-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 149326,
+    "bytes": 18432
+  },
+  "images/passport-sample-22.jpg": {
+    "src": "images/passport-sample-22-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 181871,
+    "bytes": 27444
+  },
+  "images/london-uk-passport-photo-dual-citizenship.jpg": {
+    "src": "images/london-uk-passport-photo-dual-citizenship-delivery.webp",
+    "width": 1600,
+    "height": 1070,
+    "originalBytes": 438497,
+    "bytes": 429208
+  },
+  "images/university-application-photo-spec.jpg": {
+    "src": "images/university-application-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 344887,
+    "bytes": 45208
+  },
+  "images/headshot-gallery-4.jpg": {
+    "src": "images/headshot-gallery-4-delivery.webp",
+    "width": 1200,
+    "height": 1234,
+    "originalBytes": 93272,
+    "bytes": 90186
+  },
+  "images/professional-license-photo-spec.jpg": {
+    "src": "images/professional-license-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 340325,
+    "bytes": 44208
+  },
+  "images/church-and-wellesley-toronto.jpg": {
+    "src": "images/church-and-wellesley-toronto-delivery.webp",
+    "width": 1600,
+    "height": 900,
+    "originalBytes": 526113,
+    "bytes": 360292
+  },
+  "images/distillery-district-toronto.jpg": {
+    "src": "images/distillery-district-toronto-delivery.webp",
+    "width": 1024,
+    "height": 512,
+    "originalBytes": 648838,
+    "bytes": 173880
+  },
+  "images/cabbagetown-toronto.jpg": {
+    "src": "images/cabbagetown-toronto-delivery.webp",
+    "width": 1600,
+    "height": 1000,
+    "originalBytes": 291940,
+    "bytes": 308106
+  },
+  "images/schengen-visa-photo-spec.jpg": {
+    "src": "images/schengen-visa-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 327252,
+    "bytes": 44644
+  },
+  "images/passport-sample-25.jpg": {
+    "src": "images/passport-sample-25-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 161592,
+    "bytes": 19614
+  },
+  "images/passport-sample-19.jpg": {
+    "src": "images/passport-sample-19-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 211114,
+    "bytes": 33450
+  },
+  "images/passport-sample-18.jpg": {
+    "src": "images/passport-sample-18-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 232411,
+    "bytes": 39934
+  },
+  "images/passport-sample-24.jpg": {
+    "src": "images/passport-sample-24-delivery.webp",
+    "width": 600,
+    "height": 600,
+    "originalBytes": 169305,
+    "bytes": 23024
+  },
+  "images/chinese-passport-photo-spec.jpg": {
+    "src": "images/chinese-passport-photo-spec-delivery.webp",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 200234,
+    "bytes": 46700
+  },
+  "images/studio-scan-8.jpg": {
+    "src": "images/studio-scan-8-delivery.webp",
+    "width": 1000,
+    "height": 1000,
+    "originalBytes": 102783,
+    "bytes": 26132
+  },
+  "images/portlands-toronto.jpg": {
+    "src": "images/portlands-toronto-delivery.webp",
+    "width": 1600,
+    "height": 1068,
+    "originalBytes": 456287,
+    "bytes": 306390
+  },
+  "images/yorkville-toronto.jpg": {
+    "src": "images/yorkville-toronto-delivery.webp",
+    "width": 1600,
+    "height": 720,
+    "originalBytes": 248716,
+    "bytes": 270252
+  },
+  "images/mccaul/street-640.jpg": {
+    "src": "images/mccaul/street-640-delivery.webp",
+    "width": 480,
+    "height": 640,
+    "originalBytes": 105211,
+    "bytes": 59844
+  },
+  "images/mccaul/envelope-1200.jpg": {
+    "src": "images/mccaul/envelope-1200-delivery.webp",
+    "width": 960,
+    "height": 1200,
+    "originalBytes": 189151,
+    "bytes": 67714
+  },
+  "images/mccaul/session-640.jpg": {
+    "src": "images/mccaul/session-640-delivery.webp",
+    "width": 512,
+    "height": 640,
+    "originalBytes": 82006,
+    "bytes": 38904
+  },
+  "images/mccaul/envelope-640.jpg": {
+    "src": "images/mccaul/envelope-640-delivery.webp",
+    "width": 512,
+    "height": 640,
+    "originalBytes": 65166,
+    "bytes": 27194
+  },
+  "images/mccaul/interior-640.jpg": {
+    "src": "images/mccaul/interior-640-delivery.webp",
+    "width": 480,
+    "height": 640,
+    "originalBytes": 76446,
+    "bytes": 37152
+  },
+  "images/mccaul/street-1200.jpg": {
+    "src": "images/mccaul/street-1200-delivery.webp",
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 348635,
+    "bytes": 199258
+  },
+  "images/mccaul/session-1200.jpg": {
+    "src": "images/mccaul/session-1200-delivery.webp",
+    "width": 960,
+    "height": 1200,
+    "originalBytes": 246875,
+    "bytes": 119006
+  },
+  "images/mccaul/envelope-pocket-640.jpg": {
+    "src": "images/mccaul/envelope-pocket-640-delivery.webp",
+    "width": 512,
+    "height": 640,
+    "originalBytes": 93628,
+    "bytes": 51938
+  },
+  "images/mccaul/envelope-pocket-1200.jpg": {
+    "src": "images/mccaul/envelope-pocket-1200-delivery.webp",
+    "width": 960,
+    "height": 1200,
+    "originalBytes": 281091,
+    "bytes": 141858
+  },
+  "images/mccaul/interior-1200.jpg": {
+    "src": "images/mccaul/interior-1200-delivery.webp",
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 236219,
+    "bytes": 113038
+  },
+  "images/carlton/entrance-640.jpg": {
+    "src": "images/carlton/entrance-640-delivery.webp",
+    "width": 480,
+    "height": 640,
+    "originalBytes": 86832,
+    "bytes": 46042
+  },
+  "images/carlton/studio-1200.jpg": {
+    "src": "images/carlton/studio-1200-delivery.webp",
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 227761,
+    "bytes": 113250
+  },
+  "images/carlton/lobby-640.jpg": {
+    "src": "images/carlton/lobby-640-delivery.webp",
+    "width": 480,
+    "height": 640,
+    "originalBytes": 102935,
+    "bytes": 57496
+  },
+  "images/carlton/lobby-1200.jpg": {
+    "src": "images/carlton/lobby-1200-delivery.webp",
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 349214,
+    "bytes": 209442
+  },
+  "images/carlton/entrance-1200.jpg": {
+    "src": "images/carlton/entrance-1200-delivery.webp",
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 287410,
+    "bytes": 155548
+  },
+  "images/carlton/elevator-640.jpg": {
+    "src": "images/carlton/elevator-640-delivery.webp",
+    "width": 480,
+    "height": 640,
+    "originalBytes": 85303,
+    "bytes": 44354
+  },
+  "images/carlton/elevator-1200.jpg": {
+    "src": "images/carlton/elevator-1200-delivery.webp",
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 302025,
+    "bytes": 169938
+  },
+  "images/carlton/studio-640.jpg": {
+    "src": "images/carlton/studio-640-delivery.webp",
+    "width": 480,
+    "height": 640,
+    "originalBytes": 65621,
+    "bytes": 28984
+  }
+}

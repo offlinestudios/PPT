@@ -1,7 +1,9 @@
 // Delivery-only changes: retain markup, CSS order, tracking and booking handlers.
 const fs=require('fs'),path=require('path'),{JSDOM}=require('jsdom');
-const root=path.join(__dirname,'..'),manifest=require('./image-delivery.json');
+const root=path.join(__dirname,'..'),manifest=require('./image-delivery.json'),jpeg=require('./jpeg-delivery.json');
 function optimize(d){
+ // Convert legacy and dynamically referenced JPEGs as well as main page photos.
+ for(const img of d.images){const old=img.getAttribute('data-original-src')||img.getAttribute('src');if(jpeg[old]&&!manifest[old]){img.setAttribute('data-original-src',old);img.src=jpeg[old].src;img.setAttribute('decoding','async');}}
  if(!d.body.classList.contains('unified-site'))return;
  // Download local page scripts together and run in document order after parsing.
  d.querySelectorAll('script[src^="js/"]').forEach(s=>{if(!s.hasAttribute('async'))s.setAttribute('defer','');});
@@ -10,8 +12,22 @@ function optimize(d){
  tags.slice(1).forEach(s=>s.remove());
  // The shared design already uses system fonts, so these font downloads are unused.
  d.querySelectorAll('link[href*="fonts.googleapis.com"]').forEach(l=>l.remove());
+ d.querySelectorAll('link[href*="font-awesome"]').forEach(l=>{l.media='print';l.setAttribute('onload',"this.media='all'");});
  if(!d.querySelector('[class*="fa-"]'))d.querySelectorAll('link[href*="font-awesome"]').forEach(l=>l.remove());
- d.querySelectorAll('script[src^="js/map-desktop.js"]').forEach(s=>s.setAttribute('src','js/map-desktop.js?v=tiles-20261208'));
+ d.querySelectorAll('script[src^="js/map-desktop.js"]').forEach(s=>s.setAttribute('src','js/map-desktop.js?v=preview-20261208'));
+ d.querySelectorAll('link[href^="css/map-home.css"]').forEach(l=>l.href='css/map-home.css?v=preview-20261208');
+ d.querySelectorAll('script[src^="js/landing-"],script[src^="js/studio-proof"]').forEach(s=>s.src=s.getAttribute('src').split('?')[0]+'?v=webp-20261208');
+ const experience=d.querySelector('.map-experience');
+ if(experience&&!d.querySelector('.map-preview')){
+  d.querySelectorAll('head script:not([src])').forEach(s=>{if(s.textContent.includes('map-enhancement-pending'))s.remove();});
+  const preview=d.createElement('div');preview.className='map-preview';
+  preview.innerHTML='<picture><source media="(max-width:700px)" srcset="images/map-preview-mobile.webp"><img src="images/map-preview-desktop.webp" width="1280" height="740" alt="" fetchpriority="high"></picture><button type="button" class="map-activate" aria-controls="desktop-map">Explore interactive map</button>';
+  for(const [key,x,y,mx,my]of [['mccaul',52.5,61.081,27.1795,75.625],['carlton',76.5625,39.7297,68.9744,50]]){
+   const pin=d.querySelector('.map-plane [data-studio="'+key+'"]').cloneNode(true);pin.className='desktop-studio-pin '+key;pin.setAttribute('style',`--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%`);preview.append(pin);
+  }
+  for(const [name,x,y]of [['McCaul Street',48.4375,46.7568],['Carlton Street',85.3125,40.1351],['Yonge Street',76.875,57.973]]){const label=d.createElement('span');label.className='desktop-road-label';label.textContent=name;label.setAttribute('style',`left:${x}%;top:${y}%`);preview.append(label);}
+  experience.prepend(preview);d.querySelector('.map-hero').classList.add('has-map-preview');
+ }
  for(const img of d.querySelectorAll('img')){
   const original=img.getAttribute('data-original-src')||img.getAttribute('src'),entry=manifest[original];if(!entry)continue;
   img.setAttribute('data-original-src',original);
@@ -21,8 +37,10 @@ function optimize(d){
   if(!img.hasAttribute('sizes'))img.setAttribute('sizes',img.getAttribute('loading')==='lazy'?'auto, (max-width:700px) 90vw, 600px':'(max-width:700px) 90vw, 600px');
   if(img.getAttribute('loading')==='lazy'&&!img.getAttribute('sizes').startsWith('auto,'))img.setAttribute('sizes','auto, '+img.getAttribute('sizes'));
   img.setAttribute('decoding','async');
+  if(img.parentElement?.classList.contains('split')&&img.parentElement.querySelector('.hero-col')){img.loading='eager';img.setAttribute('fetchpriority','high');img.sizes='(max-width:700px) 90vw, 600px';}
   if(img.classList.contains('location-photo'))img.setAttribute('fetchpriority','high');
  }
+ for(const e of d.querySelectorAll('link[rel=stylesheet][href^="css/"],script[src^="js/"]')){const a=e.tagName==='SCRIPT'?'src':'href',file=e.getAttribute(a).split('?')[0],p=path.join(root,file);if(fs.existsSync(p))e.setAttribute(a,file+'?v='+require('crypto').createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0,10));}
 }
 module.exports=optimize;
-if(require.main===module){let n=0;for(const f of fs.readdirSync(root).filter(f=>f.endsWith('.html'))){const p=path.join(root,f),html=fs.readFileSync(p,'utf8'),dom=new JSDOM(html);optimize(dom.window.document);const output=dom.serialize();if(output!==html){fs.writeFileSync(p,output);n++;}dom.window.close();}console.log('Optimized '+n+' pages');}
+if(require.main===module){require('./update-webp-references.cjs');let n=0;for(const f of fs.readdirSync(root).filter(f=>f.endsWith('.html'))){const p=path.join(root,f),html=fs.readFileSync(p,'utf8'),dom=new JSDOM(html);optimize(dom.window.document);const output=dom.serialize();if(output!==html){fs.writeFileSync(p,output);n++;}dom.window.close();}console.log('Optimized '+n+' pages');}

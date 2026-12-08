@@ -1,0 +1,2 @@
+const fs=require('fs'),path=require('path');process.chdir(path.join(__dirname,'..'));const map=require(path.join(__dirname,'jpeg-delivery.json'));
+for(const dir of ['js','css','build/landing'])for(const f of fs.readdirSync(dir)){const p=path.join(dir,f);if(!/\.(js|css)$/.test(f)||f.includes('vendor'))continue;let s=fs.readFileSync(p,'utf8');for(const [src,v]of Object.entries(map)){s=s.split(path.basename(src)).join(path.basename(v.src));}fs.writeFileSync(p,s);}
