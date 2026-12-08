@@ -4,10 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "node build/generate-landing.cjs",
+    "build": "node build/generate-landing.cjs && npm run optimize",
     "test": "node build/test-landing.cjs && node build/test-passport-booking.cjs",
     "test:review": "node build/test-final-review.cjs",
-    "test:release": "node build/test-release.cjs && node build/test-locations.cjs && node build/test-final-review.cjs && node build/test-booking-loading.cjs && node build/test-map-loading.cjs && node build/test-scheduling.cjs"
+    "test:release": "node build/test-release.cjs && node build/test-locations.cjs && node build/test-final-review.cjs && node build/test-booking-loading.cjs && node build/test-map-loading.cjs && node build/test-scheduling.cjs",
+    "optimize": "node build/optimize-delivery.cjs"
   },
   "repository": {
     "type": "git",

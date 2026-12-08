@@ -1,0 +1,21 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),cp=require('child_process'),{JSDOM}=require('jsdom');
+const root=path.join(__dirname,'..'),manifest=require('./image-delivery.json');let count=0;
+for(const f of fs.readdirSync(root).filter(f=>f.endsWith('.html'))){
+ const d=new JSDOM(fs.readFileSync(path.join(root,f),'utf8')).window.document;
+ for(const img of d.querySelectorAll('img[data-original-src]')){
+  const item=manifest[img.dataset.originalSrc];assert(item,f+' image manifest missing');
+  for(const v of item.variants)assert(fs.existsSync(path.join(root,v.src)),v.src+' missing');
+  assert.equal(img.getAttribute('srcset'),item.variants.map(v=>`${v.src} ${v.width}w`).join(', '));
+ }
+ if(!d.body.classList.contains('unified-site'))continue;
+ const original=new JSDOM(cp.execFileSync('git',['show','6786531:'+f],{cwd:root,encoding:'utf8'})).window.document;
+ assert.equal(d.body.textContent,original.body.textContent,f+' visible copy or inline behavior changed');
+ const links=doc=>[...doc.querySelectorAll('a')].map(a=>[a.textContent,a.getAttribute('href'),a.getAttribute('data-book-studio')]);
+ assert.deepEqual(links(d),links(original),f+' navigation/booking destinations changed');
+ const images=doc=>[...doc.images].map(i=>[i.getAttribute('data-original-src')||i.getAttribute('src'),i.alt,i.getAttribute('width'),i.getAttribute('height')]);
+ assert.deepEqual(images(d),images(original),f+' image content or dimensions changed');
+ const localScripts=doc=>[...doc.querySelectorAll('script[src]')].map(s=>s.getAttribute('src').split('?')[0]).filter(s=>!s.includes('googletagmanager.com/gtag/js'));
+ assert.deepEqual(localScripts(d),localScripts(original),f+' script ordering changed');
+ count++;
+}
+console.log('PASS: '+count+' pages retain identical copy, image content/dimensions, links, booking targets and script order. Responsive assets exist.');

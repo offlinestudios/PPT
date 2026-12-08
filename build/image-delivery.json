@@ -1,0 +1,1010 @@
+{
+  "images/annex-toronto.jpg": {
+    "width": 1200,
+    "height": 900,
+    "originalBytes": 286624,
+    "variants": [
+      {
+        "src": "images/annex-toronto-400w.webp",
+        "width": 400,
+        "bytes": 41394
+      },
+      {
+        "src": "images/annex-toronto-640w.webp",
+        "width": 640,
+        "bytes": 98312
+      },
+      {
+        "src": "images/annex-toronto-960w.webp",
+        "width": 960,
+        "bytes": 199604
+      },
+      {
+        "src": "images/annex-toronto-1200w.webp",
+        "width": 1200,
+        "bytes": 279296
+      }
+    ]
+  },
+  "images/cabbagetown-toronto.jpg": {
+    "width": 1728,
+    "height": 1080,
+    "originalBytes": 291940,
+    "variants": [
+      {
+        "src": "images/cabbagetown-toronto-400w.webp",
+        "width": 400,
+        "bytes": 36358
+      },
+      {
+        "src": "images/cabbagetown-toronto-640w.webp",
+        "width": 640,
+        "bytes": 82270
+      },
+      {
+        "src": "images/cabbagetown-toronto-960w.webp",
+        "width": 960,
+        "bytes": 156782
+      },
+      {
+        "src": "images/cabbagetown-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 249256
+      }
+    ]
+  },
+  "images/carlton/elevator-1200.jpg": {
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 302025,
+    "variants": [
+      {
+        "src": "images/carlton/elevator-1200-400w.webp",
+        "width": 400,
+        "bytes": 39798
+      },
+      {
+        "src": "images/carlton/elevator-1200-640w.webp",
+        "width": 640,
+        "bytes": 96126
+      },
+      {
+        "src": "images/carlton/elevator-1200-900w.webp",
+        "width": 900,
+        "bytes": 197530
+      }
+    ]
+  },
+  "images/carlton/entrance-1200.jpg": {
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 287410,
+    "variants": [
+      {
+        "src": "images/carlton/entrance-1200-400w.webp",
+        "width": 400,
+        "bytes": 39596
+      },
+      {
+        "src": "images/carlton/entrance-1200-640w.webp",
+        "width": 640,
+        "bytes": 91886
+      },
+      {
+        "src": "images/carlton/entrance-1200-900w.webp",
+        "width": 900,
+        "bytes": 175232
+      }
+    ]
+  },
+  "images/carlton/lobby-1200.jpg": {
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 349214,
+    "variants": [
+      {
+        "src": "images/carlton/lobby-1200-400w.webp",
+        "width": 400,
+        "bytes": 51146
+      },
+      {
+        "src": "images/carlton/lobby-1200-640w.webp",
+        "width": 640,
+        "bytes": 122208
+      },
+      {
+        "src": "images/carlton/lobby-1200-900w.webp",
+        "width": 900,
+        "bytes": 237084
+      }
+    ]
+  },
+  "images/carlton/studio-1200.jpg": {
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 227761,
+    "variants": [
+      {
+        "src": "images/carlton/studio-1200-400w.webp",
+        "width": 400,
+        "bytes": 25720
+      },
+      {
+        "src": "images/carlton/studio-1200-640w.webp",
+        "width": 640,
+        "bytes": 62314
+      },
+      {
+        "src": "images/carlton/studio-1200-900w.webp",
+        "width": 900,
+        "bytes": 129644
+      }
+    ]
+  },
+  "images/carlton/studio-640.jpg": {
+    "width": 480,
+    "height": 640,
+    "originalBytes": 65621,
+    "variants": [
+      {
+        "src": "images/carlton/studio-640-400w.webp",
+        "width": 400,
+        "bytes": 24092
+      },
+      {
+        "src": "images/carlton/studio-640-480w.webp",
+        "width": 480,
+        "bytes": 33300
+      }
+    ]
+  },
+  "images/church-and-wellesley-toronto.jpg": {
+    "width": 2560,
+    "height": 1440,
+    "originalBytes": 526113,
+    "variants": [
+      {
+        "src": "images/church-and-wellesley-toronto-400w.webp",
+        "width": 400,
+        "bytes": 35828
+      },
+      {
+        "src": "images/church-and-wellesley-toronto-640w.webp",
+        "width": 640,
+        "bytes": 82740
+      },
+      {
+        "src": "images/church-and-wellesley-toronto-960w.webp",
+        "width": 960,
+        "bytes": 167262
+      },
+      {
+        "src": "images/church-and-wellesley-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 274874
+      }
+    ]
+  },
+  "images/distillery-district-toronto.jpg": {
+    "width": 1024,
+    "height": 512,
+    "originalBytes": 648838,
+    "variants": [
+      {
+        "src": "images/distillery-district-toronto-400w.webp",
+        "width": 400,
+        "bytes": 32346
+      },
+      {
+        "src": "images/distillery-district-toronto-640w.webp",
+        "width": 640,
+        "bytes": 79276
+      },
+      {
+        "src": "images/distillery-district-toronto-960w.webp",
+        "width": 960,
+        "bytes": 162566
+      },
+      {
+        "src": "images/distillery-district-toronto-1024w.webp",
+        "width": 1024,
+        "bytes": 186482
+      }
+    ]
+  },
+  "images/entertainment-district-toronto.jpg": {
+    "width": 2560,
+    "height": 1440,
+    "originalBytes": 402906,
+    "variants": [
+      {
+        "src": "images/entertainment-district-toronto-400w.webp",
+        "width": 400,
+        "bytes": 32164
+      },
+      {
+        "src": "images/entertainment-district-toronto-640w.webp",
+        "width": 640,
+        "bytes": 71662
+      },
+      {
+        "src": "images/entertainment-district-toronto-960w.webp",
+        "width": 960,
+        "bytes": 139798
+      },
+      {
+        "src": "images/entertainment-district-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 223306
+      }
+    ]
+  },
+  "images/etobicoke-toronto.jpg": {
+    "width": 1200,
+    "height": 801,
+    "originalBytes": 289437,
+    "variants": [
+      {
+        "src": "images/etobicoke-toronto-400w.webp",
+        "width": 400,
+        "bytes": 29880
+      },
+      {
+        "src": "images/etobicoke-toronto-640w.webp",
+        "width": 640,
+        "bytes": 78072
+      },
+      {
+        "src": "images/etobicoke-toronto-960w.webp",
+        "width": 960,
+        "bytes": 181516
+      },
+      {
+        "src": "images/etobicoke-toronto-1200w.webp",
+        "width": 1200,
+        "bytes": 273212
+      }
+    ]
+  },
+  "images/fort-york-toronto.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "originalBytes": 438204,
+    "variants": [
+      {
+        "src": "images/fort-york-toronto-400w.webp",
+        "width": 400,
+        "bytes": 33792
+      },
+      {
+        "src": "images/fort-york-toronto-640w.webp",
+        "width": 640,
+        "bytes": 83026
+      },
+      {
+        "src": "images/fort-york-toronto-960w.webp",
+        "width": 960,
+        "bytes": 173312
+      },
+      {
+        "src": "images/fort-york-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 281588
+      }
+    ]
+  },
+  "images/harbourfront-toronto.jpg": {
+    "width": 2560,
+    "height": 1440,
+    "originalBytes": 589893,
+    "variants": [
+      {
+        "src": "images/harbourfront-toronto-400w.webp",
+        "width": 400,
+        "bytes": 40500
+      },
+      {
+        "src": "images/harbourfront-toronto-640w.webp",
+        "width": 640,
+        "bytes": 92380
+      },
+      {
+        "src": "images/harbourfront-toronto-960w.webp",
+        "width": 960,
+        "bytes": 186358
+      },
+      {
+        "src": "images/harbourfront-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 304616
+      }
+    ]
+  },
+  "images/junction-toronto.jpg": {
+    "width": 3760,
+    "height": 1904,
+    "originalBytes": 708680,
+    "variants": [
+      {
+        "src": "images/junction-toronto-400w.webp",
+        "width": 400,
+        "bytes": 26754
+      },
+      {
+        "src": "images/junction-toronto-640w.webp",
+        "width": 640,
+        "bytes": 62340
+      },
+      {
+        "src": "images/junction-toronto-960w.webp",
+        "width": 960,
+        "bytes": 130588
+      },
+      {
+        "src": "images/junction-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 220274
+      }
+    ]
+  },
+  "images/kensington-market-toronto.jpg": {
+    "width": 2560,
+    "height": 1440,
+    "originalBytes": 574553,
+    "variants": [
+      {
+        "src": "images/kensington-market-toronto-400w.webp",
+        "width": 400,
+        "bytes": 35784
+      },
+      {
+        "src": "images/kensington-market-toronto-640w.webp",
+        "width": 640,
+        "bytes": 84730
+      },
+      {
+        "src": "images/kensington-market-toronto-960w.webp",
+        "width": 960,
+        "bytes": 177418
+      },
+      {
+        "src": "images/kensington-market-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 301640
+      }
+    ]
+  },
+  "images/leaside-toronto.jpg": {
+    "width": 860,
+    "height": 573,
+    "originalBytes": 180410,
+    "variants": [
+      {
+        "src": "images/leaside-toronto-400w.webp",
+        "width": 400,
+        "bytes": 36364
+      },
+      {
+        "src": "images/leaside-toronto-640w.webp",
+        "width": 640,
+        "bytes": 84420
+      },
+      {
+        "src": "images/leaside-toronto-860w.webp",
+        "width": 860,
+        "bytes": 134782
+      }
+    ]
+  },
+  "images/leslieville-toronto.jpg": {
+    "width": 1280,
+    "height": 854,
+    "originalBytes": 314071,
+    "variants": [
+      {
+        "src": "images/leslieville-toronto-400w.webp",
+        "width": 400,
+        "bytes": 46108
+      },
+      {
+        "src": "images/leslieville-toronto-640w.webp",
+        "width": 640,
+        "bytes": 103354
+      },
+      {
+        "src": "images/leslieville-toronto-960w.webp",
+        "width": 960,
+        "bytes": 201138
+      },
+      {
+        "src": "images/leslieville-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 300594
+      }
+    ]
+  },
+  "images/liberty-village-toronto.jpg": {
+    "width": 1280,
+    "height": 800,
+    "originalBytes": 216861,
+    "variants": [
+      {
+        "src": "images/liberty-village-toronto-400w.webp",
+        "width": 400,
+        "bytes": 25576
+      },
+      {
+        "src": "images/liberty-village-toronto-640w.webp",
+        "width": 640,
+        "bytes": 56318
+      },
+      {
+        "src": "images/liberty-village-toronto-960w.webp",
+        "width": 960,
+        "bytes": 105064
+      },
+      {
+        "src": "images/liberty-village-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 156324
+      }
+    ]
+  },
+  "images/little-italy-toronto.jpg": {
+    "width": 1200,
+    "height": 900,
+    "originalBytes": 250666,
+    "variants": [
+      {
+        "src": "images/little-italy-toronto-400w.webp",
+        "width": 400,
+        "bytes": 41058
+      },
+      {
+        "src": "images/little-italy-toronto-640w.webp",
+        "width": 640,
+        "bytes": 81522
+      },
+      {
+        "src": "images/little-italy-toronto-960w.webp",
+        "width": 960,
+        "bytes": 134512
+      },
+      {
+        "src": "images/little-italy-toronto-1200w.webp",
+        "width": 1200,
+        "bytes": 156800
+      }
+    ]
+  },
+  "images/london-uk-passport-photo-dual-citizenship.jpg": {
+    "width": 2037,
+    "height": 1362,
+    "originalBytes": 438497,
+    "variants": [
+      {
+        "src": "images/london-uk-passport-photo-dual-citizenship-400w.webp",
+        "width": 400,
+        "bytes": 41616
+      },
+      {
+        "src": "images/london-uk-passport-photo-dual-citizenship-640w.webp",
+        "width": 640,
+        "bytes": 99502
+      },
+      {
+        "src": "images/london-uk-passport-photo-dual-citizenship-960w.webp",
+        "width": 960,
+        "bytes": 204628
+      },
+      {
+        "src": "images/london-uk-passport-photo-dual-citizenship-1280w.webp",
+        "width": 1280,
+        "bytes": 334562
+      }
+    ]
+  },
+  "images/mccaul/envelope-1200.jpg": {
+    "width": 960,
+    "height": 1200,
+    "originalBytes": 189151,
+    "variants": [
+      {
+        "src": "images/mccaul/envelope-1200-400w.webp",
+        "width": 400,
+        "bytes": 23236
+      },
+      {
+        "src": "images/mccaul/envelope-1200-640w.webp",
+        "width": 640,
+        "bytes": 41958
+      },
+      {
+        "src": "images/mccaul/envelope-1200-960w.webp",
+        "width": 960,
+        "bytes": 77850
+      }
+    ]
+  },
+  "images/mccaul/interior-1200.jpg": {
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 236219,
+    "variants": [
+      {
+        "src": "images/mccaul/interior-1200-400w.webp",
+        "width": 400,
+        "bytes": 33766
+      },
+      {
+        "src": "images/mccaul/interior-1200-640w.webp",
+        "width": 640,
+        "bytes": 72694
+      },
+      {
+        "src": "images/mccaul/interior-1200-900w.webp",
+        "width": 900,
+        "bytes": 126876
+      }
+    ]
+  },
+  "images/mccaul/interior-640.jpg": {
+    "width": 480,
+    "height": 640,
+    "originalBytes": 76446,
+    "variants": [
+      {
+        "src": "images/mccaul/interior-640-400w.webp",
+        "width": 400,
+        "bytes": 31336
+      },
+      {
+        "src": "images/mccaul/interior-640-480w.webp",
+        "width": 480,
+        "bytes": 42520
+      }
+    ]
+  },
+  "images/mccaul/session-1200.jpg": {
+    "width": 960,
+    "height": 1200,
+    "originalBytes": 246875,
+    "variants": [
+      {
+        "src": "images/mccaul/session-1200-400w.webp",
+        "width": 400,
+        "bytes": 32028
+      },
+      {
+        "src": "images/mccaul/session-1200-640w.webp",
+        "width": 640,
+        "bytes": 68724
+      },
+      {
+        "src": "images/mccaul/session-1200-960w.webp",
+        "width": 960,
+        "bytes": 135014
+      }
+    ]
+  },
+  "images/mccaul/street-1200.jpg": {
+    "width": 900,
+    "height": 1200,
+    "originalBytes": 348635,
+    "variants": [
+      {
+        "src": "images/mccaul/street-1200-400w.webp",
+        "width": 400,
+        "bytes": 53426
+      },
+      {
+        "src": "images/mccaul/street-1200-640w.webp",
+        "width": 640,
+        "bytes": 119066
+      },
+      {
+        "src": "images/mccaul/street-1200-900w.webp",
+        "width": 900,
+        "bytes": 223886
+      }
+    ]
+  },
+  "images/midtown-toronto.jpg": {
+    "width": 862,
+    "height": 592,
+    "originalBytes": 124759,
+    "variants": [
+      {
+        "src": "images/midtown-toronto-400w.webp",
+        "width": 400,
+        "bytes": 24522
+      },
+      {
+        "src": "images/midtown-toronto-640w.webp",
+        "width": 640,
+        "bytes": 55066
+      },
+      {
+        "src": "images/midtown-toronto-862w.webp",
+        "width": 862,
+        "bytes": 81474
+      }
+    ]
+  },
+  "images/offline-website-5.jpg": {
+    "width": 800,
+    "height": 800,
+    "originalBytes": 41359,
+    "variants": [
+      {
+        "src": "images/offline-website-5-400w.webp",
+        "width": 400,
+        "bytes": 9720
+      },
+      {
+        "src": "images/offline-website-5-640w.webp",
+        "width": 640,
+        "bytes": 19032
+      },
+      {
+        "src": "images/offline-website-5-800w.webp",
+        "width": 800,
+        "bytes": 28408
+      }
+    ]
+  },
+  "images/old-town-toronto.jpg": {
+    "width": 2048,
+    "height": 1152,
+    "originalBytes": 453942,
+    "variants": [
+      {
+        "src": "images/old-town-toronto-400w.webp",
+        "width": 400,
+        "bytes": 33316
+      },
+      {
+        "src": "images/old-town-toronto-640w.webp",
+        "width": 640,
+        "bytes": 75868
+      },
+      {
+        "src": "images/old-town-toronto-960w.webp",
+        "width": 960,
+        "bytes": 154968
+      },
+      {
+        "src": "images/old-town-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 252944
+      }
+    ]
+  },
+  "images/parkdale-toronto.jpg": {
+    "width": 770,
+    "height": 375,
+    "originalBytes": 249467,
+    "variants": [
+      {
+        "src": "images/parkdale-toronto-400w.webp",
+        "width": 400,
+        "bytes": 37354
+      },
+      {
+        "src": "images/parkdale-toronto-640w.webp",
+        "width": 640,
+        "bytes": 88138
+      },
+      {
+        "src": "images/parkdale-toronto-770w.webp",
+        "width": 770,
+        "bytes": 124756
+      }
+    ]
+  },
+  "images/passport-sample-14.jpg": {
+    "width": 600,
+    "height": 600,
+    "originalBytes": 154835,
+    "variants": [
+      {
+        "src": "images/passport-sample-14-400w.webp",
+        "width": 400,
+        "bytes": 9956
+      },
+      {
+        "src": "images/passport-sample-14-600w.webp",
+        "width": 600,
+        "bytes": 21134
+      }
+    ]
+  },
+  "images/passport-sample-15.jpg": {
+    "width": 600,
+    "height": 600,
+    "originalBytes": 188462,
+    "variants": [
+      {
+        "src": "images/passport-sample-15-400w.webp",
+        "width": 400,
+        "bytes": 13226
+      },
+      {
+        "src": "images/passport-sample-15-600w.webp",
+        "width": 600,
+        "bytes": 30020
+      }
+    ]
+  },
+  "images/passport-sample-16.jpg": {
+    "width": 600,
+    "height": 600,
+    "originalBytes": 198643,
+    "variants": [
+      {
+        "src": "images/passport-sample-16-400w.webp",
+        "width": 400,
+        "bytes": 15196
+      },
+      {
+        "src": "images/passport-sample-16-600w.webp",
+        "width": 600,
+        "bytes": 33416
+      }
+    ]
+  },
+  "images/passport-sample-17.jpg": {
+    "width": 600,
+    "height": 600,
+    "originalBytes": 150573,
+    "variants": [
+      {
+        "src": "images/passport-sample-17-400w.webp",
+        "width": 400,
+        "bytes": 10480
+      },
+      {
+        "src": "images/passport-sample-17-600w.webp",
+        "width": 600,
+        "bytes": 20222
+      }
+    ]
+  },
+  "images/passport-sample-18.jpg": {
+    "width": 600,
+    "height": 600,
+    "originalBytes": 232411,
+    "variants": [
+      {
+        "src": "images/passport-sample-18-400w.webp",
+        "width": 400,
+        "bytes": 19834
+      },
+      {
+        "src": "images/passport-sample-18-600w.webp",
+        "width": 600,
+        "bytes": 45202
+      }
+    ]
+  },
+  "images/passport-sample-19.jpg": {
+    "width": 600,
+    "height": 600,
+    "originalBytes": 211114,
+    "variants": [
+      {
+        "src": "images/passport-sample-19-400w.webp",
+        "width": 400,
+        "bytes": 16530
+      },
+      {
+        "src": "images/passport-sample-19-600w.webp",
+        "width": 600,
+        "bytes": 38204
+      }
+    ]
+  },
+  "images/passport-sample-20.jpg": {
+    "width": 600,
+    "height": 600,
+    "originalBytes": 186522,
+    "variants": [
+      {
+        "src": "images/passport-sample-20-400w.webp",
+        "width": 400,
+        "bytes": 15100
+      },
+      {
+        "src": "images/passport-sample-20-600w.webp",
+        "width": 600,
+        "bytes": 31122
+      }
+    ]
+  },
+  "images/passport-sample-21.jpg": {
+    "width": 600,
+    "height": 600,
+    "originalBytes": 158303,
+    "variants": [
+      {
+        "src": "images/passport-sample-21-400w.webp",
+        "width": 400,
+        "bytes": 11402
+      },
+      {
+        "src": "images/passport-sample-21-600w.webp",
+        "width": 600,
+        "bytes": 22890
+      }
+    ]
+  },
+  "images/passport-sample-22.jpg": {
+    "width": 600,
+    "height": 600,
+    "originalBytes": 181871,
+    "variants": [
+      {
+        "src": "images/passport-sample-22-400w.webp",
+        "width": 400,
+        "bytes": 14970
+      },
+      {
+        "src": "images/passport-sample-22-600w.webp",
+        "width": 600,
+        "bytes": 31384
+      }
+    ]
+  },
+  "images/passport-sample-23.jpg": {
+    "width": 600,
+    "height": 600,
+    "originalBytes": 149326,
+    "variants": [
+      {
+        "src": "images/passport-sample-23-400w.webp",
+        "width": 400,
+        "bytes": 10372
+      },
+      {
+        "src": "images/passport-sample-23-600w.webp",
+        "width": 600,
+        "bytes": 21086
+      }
+    ]
+  },
+  "images/portlands-toronto.jpg": {
+    "width": 2338,
+    "height": 1560,
+    "originalBytes": 456287,
+    "variants": [
+      {
+        "src": "images/portlands-toronto-400w.webp",
+        "width": 400,
+        "bytes": 29284
+      },
+      {
+        "src": "images/portlands-toronto-640w.webp",
+        "width": 640,
+        "bytes": 67100
+      },
+      {
+        "src": "images/portlands-toronto-960w.webp",
+        "width": 960,
+        "bytes": 135456
+      },
+      {
+        "src": "images/portlands-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 225836
+      }
+    ]
+  },
+  "images/st-lawrence-market-toronto.jpg": {
+    "width": 3380,
+    "height": 2144,
+    "originalBytes": 699693,
+    "variants": [
+      {
+        "src": "images/st-lawrence-market-toronto-400w.webp",
+        "width": 400,
+        "bytes": 27268
+      },
+      {
+        "src": "images/st-lawrence-market-toronto-640w.webp",
+        "width": 640,
+        "bytes": 63432
+      },
+      {
+        "src": "images/st-lawrence-market-toronto-960w.webp",
+        "width": 960,
+        "bytes": 127428
+      },
+      {
+        "src": "images/st-lawrence-market-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 215178
+      }
+    ]
+  },
+  "images/studio-scan-1.jpg": {
+    "width": 1000,
+    "height": 1000,
+    "originalBytes": 104005,
+    "variants": [
+      {
+        "src": "images/studio-scan-1-400w.webp",
+        "width": 400,
+        "bytes": 6240
+      },
+      {
+        "src": "images/studio-scan-1-640w.webp",
+        "width": 640,
+        "bytes": 12720
+      },
+      {
+        "src": "images/studio-scan-1-960w.webp",
+        "width": 960,
+        "bytes": 23904
+      },
+      {
+        "src": "images/studio-scan-1-1000w.webp",
+        "width": 1000,
+        "bytes": 26424
+      }
+    ]
+  },
+  "images/studio-scan-7.jpg": {
+    "width": 1000,
+    "height": 1000,
+    "originalBytes": 116513,
+    "variants": [
+      {
+        "src": "images/studio-scan-7-400w.webp",
+        "width": 400,
+        "bytes": 7138
+      },
+      {
+        "src": "images/studio-scan-7-640w.webp",
+        "width": 640,
+        "bytes": 15668
+      },
+      {
+        "src": "images/studio-scan-7-960w.webp",
+        "width": 960,
+        "bytes": 30740
+      },
+      {
+        "src": "images/studio-scan-7-1000w.webp",
+        "width": 1000,
+        "bytes": 33970
+      }
+    ]
+  },
+  "images/toronto-islands-toronto.jpg": {
+    "width": 2560,
+    "height": 1706,
+    "originalBytes": 569396,
+    "variants": [
+      {
+        "src": "images/toronto-islands-toronto-400w.webp",
+        "width": 400,
+        "bytes": 36330
+      },
+      {
+        "src": "images/toronto-islands-toronto-640w.webp",
+        "width": 640,
+        "bytes": 92198
+      },
+      {
+        "src": "images/toronto-islands-toronto-960w.webp",
+        "width": 960,
+        "bytes": 194226
+      },
+      {
+        "src": "images/toronto-islands-toronto-1280w.webp",
+        "width": 1280,
+        "bytes": 319384
+      }
+    ]
+  }
+}

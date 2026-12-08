@@ -15,10 +15,12 @@
  }
  function afterBooking(){return new Promise(resolve=>{const dialog=document.querySelector('.appointment-dialog');if(dialog?.open)dialog.addEventListener('close',resolve,{once:true});else resolve();});}
  const pins = [];
+ const studioBounds=[[-79.39045,43.65235],[-79.3810642,43.6613489]];
+ const camera=()=>({padding:desktop.matches?{left:innerWidth*.43,right:150,top:170,bottom:180}:{left:65,right:65,top:135,bottom:60},maxZoom:15.7,pitch:48,bearing:-18,duration:0});
  function frame() {
   if (!map) return;
   map.resize();
-  map.fitBounds([[-79.39045,43.65235],[-79.3810642,43.6613489]],{padding:desktop.matches?{left:innerWidth*.43,right:150,top:170,bottom:180}:{left:65,right:65,top:135,bottom:60},maxZoom:15.7,pitch:48,bearing:-18,duration:0});
+  map.fitBounds(studioBounds,camera());
  }
  async function start() {
   
@@ -36,7 +38,7 @@
    const sourceData=await dataPromise;
    await afterBooking();
    loadTimer=setTimeout(()=>{fallback();if(map){map.remove();map=null;}},15000);
-   map = new maplibregl.Map({container:host,pixelRatio:Math.min(devicePixelRatio||1,desktop.matches?2:1.5),attributionControl:false,center:[-79.385,43.657],zoom:15,pitch:48,bearing:-18,minZoom:13,cooperativeGestures:true,maxZoom:17, maxBounds:[[-79.417,43.640],[-79.36,43.674]],scrollZoom:false,dragRotate:false,touchPitch:false,style:{version:8,light:{anchor:'viewport',color:'#ffffff',intensity:.45,position:[1.5,200,40]},sources:{toronto:{type:'geojson',data:sourceData}},layers:[
+   map = new maplibregl.Map({container:host,pixelRatio:Math.min(devicePixelRatio||1,desktop.matches?2:1.5),attributionControl:false,bounds:studioBounds,fitBoundsOptions:camera(),pitch:48,bearing:-18,minZoom:13,cooperativeGestures:true,maxZoom:17, maxBounds:[[-79.417,43.640],[-79.36,43.674]],scrollZoom:false,dragRotate:false,touchPitch:false,style:{version:8,light:{anchor:'viewport',color:'#ffffff',intensity:.45,position:[1.5,200,40]},sources:{toronto:{type:'geojson',data:sourceData}},layers:[
     {id:'land',type:'background',paint:{'background-color':'#edf2f5'}},
     {id:'water',type:'fill',source:'toronto',filter:['==','kind','water'],paint:{'fill-color':'#c9dde8'}},
     {id:'road-outline',type:'line',source:'toronto',filter:['==','kind','road'],paint:{'line-color':'#d2dde5','line-width':['interpolate',['linear'],['zoom'],14,5,17,20]},layout:{'line-cap':'round','line-join':'round'}},
@@ -46,7 +48,7 @@
    map.on('load',()=>{
     if (!map) return;
     if(dataURL){URL.revokeObjectURL(dataURL);dataURL=null;}
-    frame();
+    // Camera is fitted before source tiles load: avoid rendering the map twice.
     [['mccaul',[-79.39045,43.65235]],['carlton',[-79.3810642,43.6613489]]].forEach(([key,coord])=>{
      const original=document.querySelector('.map-plane [data-studio="'+key+'"]');
      const pin=original.cloneNode(true);pin.removeAttribute('style');pin.className='desktop-studio-pin '+key;
