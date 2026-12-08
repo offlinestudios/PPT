@@ -1,6 +1,21 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script id="after-content-loader">/* Capture attribution immediately; let the first screen paint before third-party downloads. */
+(()=>{
+ let ready=false;const queue=[];
+ window.pptAfterContent=fn=>{if(ready)fn();else queue.push(fn);};
+ const flush=()=>{if(ready)return;ready=true;queue.splice(0).forEach(fn=>fn());};
+ ['pointerdown','keydown'].forEach(event=>addEventListener(event,flush,{once:true,passive:true}));
+ document.addEventListener('DOMContentLoaded',()=>{
+  const images=[...document.images].filter(img=>!img.complete&&img.loading!=='lazy'&&img.getBoundingClientRect().top<innerHeight);
+  const imageReady=img=>new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});});
+  Promise.race([Promise.all(images.map(imageReady)),new Promise(resolve=>setTimeout(resolve,1500))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if('requestIdleCallback' in window)requestIdleCallback(flush,{timeout:800});else setTimeout(flush,0);
+  })));
+  document.querySelectorAll('script[data-after-content-src]').forEach(node=>window.pptAfterContent(()=>{const script=document.createElement('script');script.async=true;script.src=node.dataset.afterContentSrc;node.replaceWith(script);}));
+ });
+})();
+</script>
 <!-- Meta Pixel Code -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];window.pptAfterContent(()=>s.parentNode.insertBefore(t,s))}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1269166778491566');
 fbq('track', 'PageView');</script>
 <noscript></noscript><link rel="canonical" href="https://www.passportphototoronto.com/hong-kong-visa-photo.html"><script type="application/ld+json" id="location-seo-graph">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.passportphototoronto.com/#organization","name":"Passport Photo Toronto","url":"https://www.passportphototoronto.com/","logo":"https://www.passportphototoronto.com/images/logo.png","location":[{"@id":"https://www.passportphototoronto.com/location-mccaul.html#studio"},{"@id":"https://www.passportphototoronto.com/location-carlton.html#studio"}]},{"@type":"WebSite","@id":"https://www.passportphototoronto.com/#website","url":"https://www.passportphototoronto.com/","name":"Passport Photo Toronto","publisher":{"@id":"https://www.passportphototoronto.com/#organization"}},{"@type":"LocalBusiness","@id":"https://www.passportphototoronto.com/location-mccaul.html#studio","name":"Passport Photo Toronto — McCaul Street","url":"https://www.passportphototoronto.com/location-mccaul.html","telephone":"+1-416-986-2677","image":"https://www.passportphototoronto.com/images/logo.png","address":{"@type":"PostalAddress","streetAddress":"63 McCaul St","addressLocality":"Toronto","addressRegion":"ON","postalCode":"M5T 2W7","addressCountry":"CA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"18:00"}],"parentOrganization":{"@id":"https://www.passportphototoronto.com/#organization"},"hasMap":"https://www.google.com/maps/dir/?api=1&destination=63%20McCaul%20St%2C%20Toronto","description":"Passport, visa and ID photos inside Offline Studios at 63 McCaul St."},{"@type":"LocalBusiness","@id":"https://www.passportphototoronto.com/location-carlton.html#studio","name":"Passport Photo Toronto — Carlton Street","url":"https://www.passportphototoronto.com/location-carlton.html","telephone":"+1-437-224-3755","image":"https://www.passportphototoronto.com/images/logo.png","address":{"@type":"PostalAddress","streetAddress":"27 Carlton St, Unit 507","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA","postalCode":"M5B 1L4"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"18:00"}],"parentOrganization":{"@id":"https://www.passportphototoronto.com/#organization"},"hasMap":"https://www.google.com/maps/dir/?api=1&destination=27%20Carlton%20St%2C%20Unit%20507%2C%20Toronto","description":"Passport, visa and ID photos at 27 Carlton St, Unit 507. Buzz 507 after 5 pm on weekdays and on weekends. Book your appointment online."},{"@type":"WebPage","@id":"https://www.passportphototoronto.com/hong-kong-visa-photo.html#webpage","url":"https://www.passportphototoronto.com/hong-kong-visa-photo.html","name":"Hong Kong Visa Photos in Toronto | McCaul & Carlton","description":"Hong Kong Visa Photos in Toronto at 63 McCaul St and 27 Carlton St, Unit 507. Prints or digital from $24.99 CAD + tax. Same hours and services at both studios.","isPartOf":{"@id":"https://www.passportphototoronto.com/#website"},"about":{"@id":"https://www.passportphototoronto.com/#organization"}},{"@type":"Service","name":"Hong Kong Visa Photo","description":"Hong Kong Visa Photos in Toronto at 63 McCaul St and 27 Carlton St, Unit 507. Prints or digital from $24.99 CAD + tax. Same hours and services at both studios.","url":"https://www.passportphototoronto.com/hong-kong-visa-photo.html","provider":{"@id":"https://www.passportphototoronto.com/#organization"},"areaServed":{"@type":"City","name":"Toronto"},"offers":{"@type":"Offer","price":"24.99","priceCurrency":"CAD","availability":"https://schema.org/InStock","url":"https://www.passportphototoronto.com/hong-kong-visa-photo.html"},"serviceType":"Photography Service","category":"Visa Photo Service","availableChannel":[{"@type":"ServiceChannel","serviceLocation":{"@id":"https://www.passportphototoronto.com/location-mccaul.html#studio"}},{"@type":"ServiceChannel","serviceLocation":{"@id":"https://www.passportphototoronto.com/location-carlton.html#studio"}}]}]}</script><meta content="width=device-width, initial-scale=1.0" name="viewport"><title>Hong Kong Visa Photos in Toronto | McCaul &amp; Carlton</title><meta content="Hong Kong Visa Photos in Toronto at 63 McCaul St and 27 Carlton St, Unit 507. Prints or digital from $24.99 CAD + tax. Same hours and services at both studios." name="description"><meta content="Hong Kong Visa Photos in Toronto | McCaul &amp; Carlton" property="og:title"><meta content="Hong Kong Visa Photos in Toronto at 63 McCaul St and 27 Carlton St, Unit 507. Prints or digital from $24.99 CAD + tax. Same hours and services at both studios." property="og:description"><meta content="website" property="og:type"><meta content="https://www.passportphototoronto.com/hong-kong-visa-photo.html" property="og:url"><meta content="https://www.passportphototoronto.com/images/og-image.jpg" property="og:image"><meta content="Passport Photo Toronto" property="og:site_name"><meta content="en_CA" property="og:locale"><meta content="summary_large_image" name="twitter:card"><meta content="Hong Kong Visa Photos in Toronto | McCaul &amp; Carlton" name="twitter:title"><meta content="Hong Kong Visa Photos in Toronto at 63 McCaul St and 27 Carlton St, Unit 507. Prints or digital from $24.99 CAD + tax. Same hours and services at both studios." name="twitter:description"><meta content="https://www.passportphototoronto.com/images/og-image.jpg" name="twitter:image"><script src="js/studio-booking.js?v=166607cafb" defer=""></script><style data-delivery-css="css/service-polish.css">/* Service content shares the landing page's type, spacing and surfaces. */
@@ -361,7 +376,7 @@ body.unified-site{--font-head:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-s
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;window.pptAfterContent(()=>f.parentNode.insertBefore(j,f));
 })(window,document,'script','dataLayer','GTM-55RV84CT');</script>
 <!-- End Google Tag Manager -->
 
@@ -391,7 +406,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="images/favicon.ico" rel="icon">
 
 <!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-11397258552"></script>
+<script async="" data-after-content-src="https://www.googletagmanager.com/gtag/js?id=AW-11397258552"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -443,7 +458,7 @@ window._linkedin_data_partner_ids.push(_linkedin_partner_id);
   b.type = "text/javascript";
   b.async = true;
   b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-  s.parentNode.insertBefore(b, s);
+  window.pptAfterContent(()=>s.parentNode.insertBefore(b, s));
 })(window.lintrk);
 </script>
 <noscript>

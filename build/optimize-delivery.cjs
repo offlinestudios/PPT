@@ -26,6 +26,17 @@ function optimize(d){
   const style=d.createElement('style');style.setAttribute('data-delivery-css',file);style.textContent=source;
   if(el.media)style.setAttribute('media',el.media);el.replaceWith(style);
  }
+ // Preserve vendor queues/configuration; postpone only their network loaders.
+ let scheduler=d.querySelector('#after-content-loader');
+ if(!scheduler){scheduler=d.createElement('script');scheduler.id='after-content-loader';d.head.prepend(scheduler);}
+ scheduler.textContent=fs.readFileSync(path.join(__dirname,'after-content.js'),'utf8');
+ d.querySelectorAll('script[src*="googletagmanager.com/gtag/js"]').forEach(script=>{script.dataset.afterContentSrc=script.getAttribute('src');script.removeAttribute('src');});
+ for(const script of d.querySelectorAll('script:not([src])')){
+  if(script.textContent.includes('pptAfterContent'))continue;
+  if(script.textContent.includes('connect.facebook.net'))script.textContent=script.textContent.replace('s.parentNode.insertBefore(t,s)','window.pptAfterContent(()=>s.parentNode.insertBefore(t,s))');
+  if(script.textContent.includes('googletagmanager.com/gtm.js'))script.textContent=script.textContent.replace('f.parentNode.insertBefore(j,f)','window.pptAfterContent(()=>f.parentNode.insertBefore(j,f))');
+  if(script.textContent.includes('snap.licdn.com'))script.textContent=script.textContent.replace('s.parentNode.insertBefore(b, s)','window.pptAfterContent(()=>s.parentNode.insertBefore(b, s))');
+ }
  // Download local page scripts together and run in document order after parsing.
  d.querySelectorAll('script[src^="js/"]').forEach(s=>{if(!s.hasAttribute('async'))s.setAttribute('defer','');});
  // One gtag loader can configure both existing destinations. Preserve config/event calls.
@@ -61,6 +72,11 @@ function optimize(d){
   if(img.parentElement?.classList.contains('split')&&img.parentElement.querySelector('.hero-col')){img.loading='eager';img.setAttribute('fetchpriority','high');img.sizes='(max-width:700px) 90vw, 600px';}
   if(img.classList.contains('location-photo'))img.setAttribute('fetchpriority','high');
  }
+ // Discover the first-screen photo before parsing styles and body content.
+ d.querySelectorAll('link[data-delivery-preload]').forEach(link=>link.remove());
+ const hero=d.querySelector('img.location-photo,.split:has(.hero-col)>img');
+ if(hero){const link=d.createElement('link');link.rel='preload';link.as='image';link.href=hero.getAttribute('src');link.setAttribute('data-delivery-preload','');link.setAttribute('fetchpriority','high');for(const [from,to]of [['srcset','imagesrcset'],['sizes','imagesizes']])if(hero.hasAttribute(from))link.setAttribute(to,hero.getAttribute(from));d.head.prepend(link);}
+ const charset=d.querySelector('meta[charset]');if(charset)d.head.prepend(charset);
  for(const e of d.querySelectorAll('link[rel=stylesheet][href^="css/"],script[src^="js/"]')){const a=e.tagName==='SCRIPT'?'src':'href',file=e.getAttribute(a).split('?')[0],p=path.join(root,file);if(fs.existsSync(p))e.setAttribute(a,file+'?v='+require('crypto').createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0,10));}
 }
 module.exports=optimize;

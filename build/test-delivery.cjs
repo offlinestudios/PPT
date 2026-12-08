@@ -10,7 +10,8 @@ for(const f of fs.readdirSync(root).filter(f=>f.endsWith('.html'))){
  if(!d.body.classList.contains('unified-site'))continue;
  d.querySelector('.map-preview')?.remove();
  const original=new JSDOM(cp.execFileSync('git',['show','6786531:'+f],{cwd:root,encoding:'utf8'})).window.document;
- assert.equal(d.body.textContent,original.body.textContent,f+' visible copy or inline behavior changed');
+ const visible=doc=>{const body=doc.body.cloneNode(true);body.querySelectorAll('script,style').forEach(e=>e.remove());return body.textContent;};
+ assert.equal(visible(d),visible(original),f+' visible copy changed');
  const links=doc=>[...doc.querySelectorAll('a')].map(a=>[a.textContent,a.getAttribute('href'),a.getAttribute('data-book-studio')]);
  assert.deepEqual(links(d),links(original),f+' navigation/booking destinations changed');
  const images=doc=>[...doc.images].map(i=>[i.getAttribute('data-original-src')||i.getAttribute('src'),i.alt,i.getAttribute('width'),i.getAttribute('height')]);

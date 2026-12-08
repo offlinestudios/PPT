@@ -1,7 +1,22 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script id="after-content-loader">/* Capture attribution immediately; let the first screen paint before third-party downloads. */
+(()=>{
+ let ready=false;const queue=[];
+ window.pptAfterContent=fn=>{if(ready)fn();else queue.push(fn);};
+ const flush=()=>{if(ready)return;ready=true;queue.splice(0).forEach(fn=>fn());};
+ ['pointerdown','keydown'].forEach(event=>addEventListener(event,flush,{once:true,passive:true}));
+ document.addEventListener('DOMContentLoaded',()=>{
+  const images=[...document.images].filter(img=>!img.complete&&img.loading!=='lazy'&&img.getBoundingClientRect().top<innerHeight);
+  const imageReady=img=>new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});});
+  Promise.race([Promise.all(images.map(imageReady)),new Promise(resolve=>setTimeout(resolve,1500))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if('requestIdleCallback' in window)requestIdleCallback(flush,{timeout:800});else setTimeout(flush,0);
+  })));
+  document.querySelectorAll('script[data-after-content-src]').forEach(node=>window.pptAfterContent(()=>{const script=document.createElement('script');script.async=true;script.src=node.dataset.afterContentSrc;node.replaceWith(script);}));
+ });
+})();
+</script>
 
 <!-- Meta Pixel Code -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];window.pptAfterContent(()=>s.parentNode.insertBefore(t,s))}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1269166778491566');
 fbq('track', 'PageView');</script>
 <noscript></noscript><meta content="width=device-width, initial-scale=1.0" name="viewport"><title>Visa Photos for Chinese Visa in Toronto - $24.99 Guarante...</title><meta content="Professional Chinese visa photos in downtown Toronto. Embassy-compliant with guaranteed acceptance. Same-day service with digital copies. Walk-ins welcome." name="description"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Chinese Visa Photos","description":"Professional Chinese visa photos compliant with Chinese consulate requirements for all visa types.","provider":{"@type":"LocalBusiness","name":"Passport Photo Toronto","address":{"@type":"PostalAddress","streetAddress":"63 McCaul St","addressLocality":"Toronto","addressRegion":"ON","postalCode":"M5T 2W7","addressCountry":"CA"},"telephone":"(416) 986-2677"},"areaServed":{"@type":"City","name":"Toronto","containedInPlace":{"@type":"AdministrativeArea","name":"ON, CA"}},"serviceType":"Photography Service","category":"Passport Photo Service","offers":{"url":"https://www.passportphototoronto.com/test-breadcrumb-chinese-visa.html"}}</script><link href="https://www.passportphototoronto.com/chinese-visa-photos.html" rel="canonical"><meta content="Visa Photos for Chinese Visa in Toronto - $24.99 Guarante..." property="og:title"><meta content="Professional passport, visa, and ID photos in downtown Toronto." property="og:description"><meta content="website" property="og:type"><meta content="https://www.passportphototoronto.com/chinese-visa-photos.html" property="og:url"><meta content="https://www.passportphototoronto.com/images/og-image.jpg" property="og:image"><meta content="summary_large_image" property="twitter:card"><meta content="Visa Photos for Chinese Visa in Toronto - $24.99 Guarante..." property="twitter:title"><meta content="Professional passport, visa, and ID photos in downtown Toronto." property="twitter:description"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Passport Photo Toronto","image":"https://www.passportphototoronto.com/images/logo.png","address":{"@type":"PostalAddress","streetAddress":"63 McCaul St.","addressLocality":"Toronto","addressRegion":"ON","postalCode":"M5T 2W7","addressCountry":"CA"},"url":"https://www.passportphototoronto.com/","telephone":"+1-416-986-2677","openingHours":"Mo-Fr 09:00-19:00, Sa-Su 12:00-18:00"}</script><script src="js/studio-booking.js?v=166607cafb" defer=""></script><style data-delivery-css="css/redesign.css">/* ==========================================================================
@@ -1574,7 +1589,7 @@ body.unified-site{--font-head:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-s
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;window.pptAfterContent(()=>f.parentNode.insertBefore(j,f));
 })(window,document,'script','dataLayer','GTM-55RV84CT');</script>
 <!-- End Google Tag Manager -->
 
@@ -1592,7 +1607,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 <!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-11397258552"></script>
+<script async="" data-after-content-src="https://www.googletagmanager.com/gtag/js?id=AW-11397258552"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -1779,7 +1794,7 @@ window._linkedin_data_partner_ids.push(_linkedin_partner_id);
   b.type = "text/javascript";
   b.async = true;
   b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-  s.parentNode.insertBefore(b, s);
+  window.pptAfterContent(()=>s.parentNode.insertBefore(b, s));
 })(window.lintrk);
 </script>
 <noscript>
