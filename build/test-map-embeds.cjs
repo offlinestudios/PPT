@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),fs=require('fs'),{JSDOM}=require('jsdom');
+const dom=new JSDOM(fs.readFileSync('location-carlton.html','utf8'),{runScripts:'outside-only'}),w=dom.window,d=w.document;let callback,observed,stopped;
+w.IntersectionObserver=class{constructor(fn,options){callback=fn;assert.equal(options.rootMargin,'150px');}observe(el){observed=el;}unobserve(el){stopped=el;}};
+w.eval(fs.readFileSync('js/map-embeds.js','utf8'));assert(observed);assert(!observed.hasAttribute('src'));callback([{target:observed,isIntersecting:false}]);assert(!observed.hasAttribute('src'));const url=observed.dataset.deferredMapSrc;callback([{target:observed,isIntersecting:true}]);assert.equal(observed.src,url);assert.equal(stopped,observed);assert(!observed.hasAttribute('data-deferred-map-src'));dom.window.close();console.log('PASS: Google Maps waits until visible; real embed loads once on approach.');

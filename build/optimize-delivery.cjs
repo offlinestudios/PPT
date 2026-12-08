@@ -5,6 +5,11 @@ function optimize(d){
  // Convert legacy and dynamically referenced JPEGs as well as main page photos.
  for(const img of d.images){const old=img.getAttribute('data-original-src')||img.getAttribute('src');if(jpeg[old]&&!manifest[old]){img.setAttribute('data-original-src',old);img.src=jpeg[old].src;img.setAttribute('decoding','async');}}
  if(!d.body.classList.contains('unified-site'))return;
+ const maps=[...d.querySelectorAll('iframe[src*="www.google.com/maps/embed"],iframe[src*="maps.google.com/maps"],iframe[data-deferred-map-src]')];
+ if(maps.length){
+  maps.forEach(frame=>{if(frame.hasAttribute('src'))frame.dataset.deferredMapSrc=frame.getAttribute('src');frame.removeAttribute('src');});
+  if(!d.querySelector('script[src^="js/map-embeds.js"]')){const script=d.createElement('script');script.src='js/map-embeds.js';script.defer=true;d.body.append(script);}
+ }
  // The build already renders service content. Ship handlers, not a second renderer.
  if(d.body.hasAttribute('data-photo-service')){
   d.body.dataset.staticLanding='true';
