@@ -5,6 +5,22 @@ function optimize(d){
  // Convert legacy and dynamically referenced JPEGs as well as main page photos.
  for(const img of d.images){const old=img.getAttribute('data-original-src')||img.getAttribute('src');if(jpeg[old]&&!manifest[old]){img.setAttribute('data-original-src',old);img.src=jpeg[old].src;img.setAttribute('decoding','async');}}
  if(!d.body.classList.contains('unified-site'))return;
+ // The build already renders service content. Ship handlers, not a second renderer.
+ if(d.body.hasAttribute('data-photo-service')){
+  d.body.dataset.staticLanding='true';
+  const app=d.querySelector('script[src^="js/landing-app.js"]');
+  if(app)app.setAttribute('src','js/landing-hydrate.js');
+  d.querySelectorAll('script[src^="js/landing-refinements.js"],script[src^="js/landing-choices.js"]').forEach(s=>s.remove());
+  if(!d.querySelector('select#document'))d.querySelectorAll('script[src^="js/landing-catalog.js"],script[src^="js/landing-requirements.js"]').forEach(s=>s.remove());
+ }
+ // Inline the small local stylesheets in their existing cascade order. This
+ // avoids 7–11 blocking round trips before mobile first paint; source CSS stays editable.
+ for(const el of d.querySelectorAll('link[rel="stylesheet"][href^="css/"],style[data-delivery-css]')){
+  const file=el.getAttribute('data-delivery-css')||el.getAttribute('href').split('?')[0];
+  const source=fs.readFileSync(path.join(root,file),'utf8').replace(/url\((['"]?)\.\.\//g,'url($1');
+  const style=d.createElement('style');style.setAttribute('data-delivery-css',file);style.textContent=source;
+  if(el.media)style.setAttribute('media',el.media);el.replaceWith(style);
+ }
  // Download local page scripts together and run in document order after parsing.
  d.querySelectorAll('script[src^="js/"]').forEach(s=>{if(!s.hasAttribute('async'))s.setAttribute('defer','');});
  // One gtag loader can configure both existing destinations. Preserve config/event calls.

@@ -16,7 +16,8 @@ for(const f of fs.readdirSync(root).filter(f=>f.endsWith('.html'))){
  const images=doc=>[...doc.images].map(i=>[i.getAttribute('data-original-src')||i.getAttribute('src'),i.alt,i.getAttribute('width'),i.getAttribute('height')]);
  assert.deepEqual(images(d),images(original),f+' image content or dimensions changed');
  const localScripts=doc=>[...doc.querySelectorAll('script[src]')].map(s=>s.getAttribute('src').split('?')[0]).filter(s=>!s.includes('googletagmanager.com/gtag/js'));
- assert.deepEqual(localScripts(d),localScripts(original),f+' script ordering changed');
+ const expected=localScripts(original).filter(s=>!d.body.hasAttribute('data-static-landing')||!['js/landing-choices.js','js/landing-refinements.js',...(!d.querySelector('select#document')?['js/landing-catalog.js','js/landing-requirements.js']:[])].includes(s)).map(s=>d.body.hasAttribute('data-static-landing')&&s==='js/landing-app.js'?'js/landing-hydrate.js':s);
+ assert.deepEqual(localScripts(d),expected,f+' script ordering changed');
  count++;
 }
 console.log('PASS: '+count+' pages retain identical copy, image content/dimensions, links, booking targets and script order. Responsive assets exist.');

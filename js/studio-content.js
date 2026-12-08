@@ -24,7 +24,7 @@ function applyStudioContent(d){
  main.querySelectorAll('[data-book]').forEach(e=>{if(!e.dataset.bookStudio&&!e.closest('.selector')&&!e.closest('.both-studios')&&!e.closest('.map-hero')&&!e.closest('.contact-studios')&&!e.closest('.location-grid')){e.setAttribute('aria-label','Book an appointment at McCaul Street');if(!e.querySelector('svg'))e.textContent='Book McCaul';}});
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=applyStudioContent;
-else {applyStudioContent(document);const select=document.querySelector('#booking-studio');if(select){
+else {if(!document.body.hasAttribute('data-static-landing'))applyStudioContent(document);const select=document.querySelector('#booking-studio');if(select){
  const targets=()=>[...document.querySelectorAll('.selector [data-book],.sticky [data-book],.closing-cta [data-book]')];
  const update=()=>{const key=select.value,carlton=key==='carlton';targets().forEach(e=>{e.textContent=carlton?'Book Carlton':'Book McCaul';e.setAttribute('aria-label','Book an appointment at '+(carlton?'Carlton Street':'McCaul Street'));e.dataset.bookStudio=key;e.setAttribute('href','scheduling.html?studio='+key);e.removeAttribute('aria-disabled');});document.querySelector('#studio-booking-status').textContent=carlton?'27 Carlton St, Unit 507 · Buzz 507 after 5 pm on weekdays and on weekends.':'Booking at 63 McCaul St.';const dir=document.querySelector('.sticky a:not([data-book])');if(dir)dir.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(carlton?'27 Carlton St, Toronto':'63 McCaul St, Toronto');};
  const requestedStudio=new URLSearchParams(location.search).get('studio');if(requestedStudio==='carlton'||requestedStudio==='mccaul')select.value=requestedStudio;

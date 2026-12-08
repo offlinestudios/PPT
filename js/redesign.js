@@ -100,6 +100,7 @@
   var overlay = document.querySelector('.book-overlay');
   var frame = overlay && overlay.querySelector('iframe');
   var inlineFrame = document.querySelector('.booker iframe[src*="square.site/appointments/buyer/widget/"]');
+  if (inlineFrame) SQUARE_SRC = inlineFrame.src;
   var lastFocus = null;
   var bookingSessionId = null;
 
@@ -324,9 +325,10 @@
     sendCustomEvent: sendCustomEvent
   };
 
-  function sendPageView(sessionId, surface) {
+  function sendPageView(sessionId, surface, reason) {
     var payload = basePayload(sessionId);
     payload.event = 'square_booking_page_view';
+    payload.interaction_reason = reason || surface || '';
 
     return sendPayload(payload).then(function (sent) {
       if (sent) {
@@ -342,27 +344,10 @@
   }
 
   function sendInteraction(sessionId, reason) {
-    var state = readState();
-
-    if (state.firstInteraction && state.firstInteraction.sessionId === sessionId && state.firstInteraction.squareBookingUrl === SQUARE_SRC) {
-      return Promise.resolve(false);
-    }
-
-    var payload = basePayload(sessionId);
-    payload.event = 'square_booking_widget_interaction';
-    payload.interaction_reason = reason;
-
-    return sendPayload(payload).then(function (sent) {
-      if (sent) {
-        markEvent('firstInteraction', {
-          sessionId: sessionId,
-          sentAt: payload.captured_at,
-          reason: reason,
-          squareBookingUrl: payload.square_booking_url
-        });
-      }
-      return sent;
-    });
+    // The relay accepts booking-entry events, not widget_interaction. Focus is
+    // not a completed appointment. Reuse the supported entry with its reason.
+    if (!shouldSendPageView(sessionId)) return Promise.resolve(false);
+    return sendPageView(sessionId, 'iframe', reason);
   }
 
   function hasClickId(attribution) {
@@ -392,16 +377,9 @@
     payload.confirmation_detail = String(detail || '').slice(0, 300);
     payload.page_url = window.location.href;
 
-    return sendPayload(payload).then(function (sent) {
-      if (sent) {
-        markEvent('confirmed', {
-          sessionId: sessionId,
-          sentAt: payload.captured_at,
-          source: source
-        });
-      }
-      return sent;
-    });
+    gaEvent('square_booking_confirmation_signal', {studio: SQUARE_SRC.includes('LV053D3F53X24') ? 'carlton' : 'mccaul', verified: false});
+    markEvent('confirmed', {sessionId: sessionId, sentAt: payload.captured_at, source: source});
+    return Promise.resolve(true);
   }
 
   function sendLandingPageView(sessionId) {
@@ -433,12 +411,9 @@
     var sessionId = getSessionId();
 
     if (shouldSendPageView(sessionId)) {
-      sendPageView(sessionId, surface);
+      sendPageView(sessionId, surface, reason);
     }
 
-    if (reason) {
-      sendInteraction(sessionId, reason);
-    }
   }
 
   // Shared location-aware UI owns rendering; retain the established attribution pipeline.
@@ -593,16 +568,8 @@
       return;
     }
 
-    var debugState = readState();
-    var debug = debugState.debug || {};
-    var count = debug.sessionId === sessionId ? debug.count || 0 : 0;
-    if (count < 2) {
-      var debugPayload = basePayload(sessionId);
-      debugPayload.event = 'square_widget_message';
-      debugPayload.message_sample = text.slice(0, 300);
-      sendPayload(debugPayload);
-      markEvent('debug', { sessionId: sessionId, count: count + 1 });
-    }
+    // Widget diagnostic messages are not bookings and are not accepted by the relay.
+
   });
 
   document.addEventListener('DOMContentLoaded', function () {

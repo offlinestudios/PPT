@@ -15,7 +15,7 @@ css+='\n'+siteCss.slice(siteCss.indexOf('.book-overlay {'),siteCss.indexOf('.boo
 fs.writeFileSync(path.join(root,'css/landing.css'),css);
 for(const [name,code] of Object.entries(scripts))fs.writeFileSync(path.join(root,'js/landing-'+name+'.js'),code);
 for(const [key,item] of Object.entries(catalog)){
- const existing=fs.readFileSync(path.join(root,item.file),'utf8');
+ const existing=fs.readFileSync(path.join(root,item.file),'utf8').replace(/<style data-delivery-css="([^"]+)">[\s\S]*?<\/style>/g, '<link rel="stylesheet" href="$1">');
  const head=existing.match(/<head[^>]*>([\s\S]*?)<\/head>/i)[1].replace(/<link[^>]+href=["']css\/(?:redesign|landing)\.css[^>]*>/g,'');
  const doc=new JSDOM(read('page.html'),{url:'https://www.passportphototoronto.com/'+item.file,runScripts:'outside-only'});
  const w=doc.window,d=w.document;
