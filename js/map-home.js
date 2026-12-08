@@ -10,8 +10,8 @@
     },
     carlton: {
       name: 'Carlton Street', address: '27 Carlton St, Unit 507, Toronto, ON M5B 1L4',
-      arrival: 'Buzz 507 after 5 pm on weekdays and on weekends', phone: '(437) 244-3755',
-      telephone: '+14372443755', directions: '27 Carlton St Toronto'
+      arrival: 'Buzz 507 after 5 pm on weekdays and on weekends', phone: '(437) 224-3755',
+      telephone: '+14372243755', directions: '27 Carlton St Toronto'
     }
   };
   const hero = document.querySelector('.map-hero');
