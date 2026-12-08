@@ -3,6 +3,8 @@ const fs=require('fs'),path=require('path'),{JSDOM}=require('jsdom');
 const root=path.join(__dirname,'..'),manifest=require('./image-delivery.json');
 function optimize(d){
  if(!d.body.classList.contains('unified-site'))return;
+ // Download local page scripts together and run in document order after parsing.
+ d.querySelectorAll('script[src^="js/"]').forEach(s=>{if(!s.hasAttribute('async'))s.setAttribute('defer','');});
  // One gtag loader can configure both existing destinations. Preserve config/event calls.
  const tags=[...d.querySelectorAll('script[src]')].filter(s=>s.getAttribute('src').startsWith('https://www.googletagmanager.com/gtag/js?'));
  tags.slice(1).forEach(s=>s.remove());
