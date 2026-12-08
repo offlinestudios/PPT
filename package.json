@@ -8,7 +8,8 @@
     "test": "node build/test-landing.cjs && node build/test-passport-booking.cjs",
     "test:review": "node build/test-final-review.cjs",
     "test:release": "node build/test-release.cjs && node build/test-locations.cjs && node build/test-final-review.cjs && node build/test-booking-loading.cjs && node build/test-map-loading.cjs && node build/test-scheduling.cjs",
-    "optimize": "node build/optimize-delivery.cjs"
+    "optimize": "node build/optimize-delivery.cjs",
+    "build:map": "node build/tile-map.mjs"
   },
   "repository": {
     "type": "git",
@@ -18,7 +19,9 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "jsdom": "^26.1.0"
+    "geojson-vt": "^5.0.4",
+    "jsdom": "^26.1.0",
+    "vt-pbf": "^3.1.3"
   },
   "private": true
 }

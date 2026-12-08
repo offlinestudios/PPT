@@ -2,17 +2,9 @@
  const desktop = matchMedia('(min-width: 701px)');
  const host = document.createElement('div'); host.id = 'desktop-map'; host.setAttribute('aria-label','Interactive 3D map of Toronto studios');
  document.querySelector('.map-experience').prepend(host);
- let map, loading, dataURL, loadTimer;
+ let map, loading, loadTimer;
  const hero=document.querySelector('.map-hero');
- const fallback=()=>{document.documentElement.classList.remove('map-enhancement-pending');hero.classList.remove('maplibre-ready');clearTimeout(loadTimer);if(dataURL){URL.revokeObjectURL(dataURL);dataURL=null;}};
- async function mapData(){
-  const source=desktop.matches?'data/toronto-desktop-fast.geojson':'data/toronto-studios-fast.geojson';
-  if(!('DecompressionStream' in window))return source;
-  try{
-   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);
-   let response;try{response=await fetch(source+'.gz',{signal:controller.signal});if(!response.ok)throw new Error('Map data unavailable');const bytes=await response.arrayBuffer();const header=new Uint8Array(bytes);let blob=new Blob([bytes],{type:'application/json'});if(header[0]===31&&header[1]===139)blob=await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();dataURL=URL.createObjectURL(blob);return dataURL;}finally{clearTimeout(timer);}
-  }catch{return source;}
- }
+ const fallback=()=>{document.documentElement.classList.remove('map-enhancement-pending');hero.classList.remove('maplibre-ready');clearTimeout(loadTimer);};
  function afterBooking(){return new Promise(resolve=>{const dialog=document.querySelector('.appointment-dialog');if(dialog?.open)dialog.addEventListener('close',resolve,{once:true});else resolve();});}
  const pins = [];
  const studioBounds=[[-79.39045,43.65235],[-79.3810642,43.6613489]];
@@ -26,28 +18,25 @@
   
   if (map || loading) return;
   loading = true;
-  let abandoned=false;
   try {
-   const dataPromise=mapData();
-   dataPromise.then(()=>{if(abandoned&&dataURL){URL.revokeObjectURL(dataURL);dataURL=null;}});
    if (!window.maplibregl) {
     const css=document.createElement('link');css.rel='stylesheet';css.href='js/vendor/maplibre-gl.css';document.head.append(css);
     await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='js/vendor/maplibre-gl.js';script.async=true;script.fetchPriority='low';const timer=setTimeout(()=>reject(new Error('Map load timed out')),12000);script.onload=()=>{clearTimeout(timer);resolve();};script.onerror=()=>{clearTimeout(timer);reject(new Error('Map load failed'));};document.head.append(script);});
    }
    
-   const sourceData=await dataPromise;
+   const tileSet=desktop.matches?'desktop':'mobile';
    await afterBooking();
    loadTimer=setTimeout(()=>{fallback();if(map){map.remove();map=null;}},15000);
-   map = new maplibregl.Map({container:host,pixelRatio:Math.min(devicePixelRatio||1,desktop.matches?2:1.5),attributionControl:false,bounds:studioBounds,fitBoundsOptions:camera(),pitch:48,bearing:-18,minZoom:13,cooperativeGestures:true,maxZoom:17, maxBounds:[[-79.417,43.640],[-79.36,43.674]],scrollZoom:false,dragRotate:false,touchPitch:false,style:{version:8,light:{anchor:'viewport',color:'#ffffff',intensity:.45,position:[1.5,200,40]},sources:{toronto:{type:'geojson',data:sourceData}},layers:[
+   map = new maplibregl.Map({container:host,pixelRatio:Math.min(devicePixelRatio||1,desktop.matches?2:1.5),attributionControl:false,bounds:studioBounds,fitBoundsOptions:camera(),pitch:48,bearing:-18,minZoom:13,cooperativeGestures:true,maxZoom:17, maxBounds:[[-79.417,43.640],[-79.36,43.674]],scrollZoom:false,dragRotate:false,touchPitch:false,style:{version:8,light:{anchor:'viewport',color:'#ffffff',intensity:.45,position:[1.5,200,40]},sources:{toronto:{type:'vector',tiles:[new URL('data/map-tiles/'+tileSet+'/{z}/{x}/{y}.pbf',document.baseURI).href.replace(/%7B/g,'{').replace(/%7D/g,'}')],minzoom:12,maxzoom:15,bounds:[-79.431152,43.628123,-79.343262,43.675818]}},layers:[
     {id:'land',type:'background',paint:{'background-color':'#edf2f5'}},
-    {id:'water',type:'fill',source:'toronto',filter:['==','kind','water'],paint:{'fill-color':'#c9dde8'}},
-    {id:'road-outline',type:'line',source:'toronto',filter:['==','kind','road'],paint:{'line-color':'#d2dde5','line-width':['interpolate',['linear'],['zoom'],14,5,17,20]},layout:{'line-cap':'round','line-join':'round'}},
-    {id:'roads',type:'line',source:'toronto',filter:['==','kind','road'],paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],14,3,17,16]},layout:{'line-cap':'round','line-join':'round'}},
-    {id:'buildings',type:'fill-extrusion',source:'toronto',filter:['==','kind','building'],paint:{'fill-extrusion-color':'#d5dfe6','fill-extrusion-height':['get','height'],'fill-extrusion-opacity':.85,'fill-extrusion-base':0}}
+    {id:'water',type:'fill',source:'toronto','source-layer':'toronto',filter:['==','kind','water'],paint:{'fill-color':'#c9dde8'}},
+    {id:'road-outline',type:'line',source:'toronto','source-layer':'toronto',filter:['==','kind','road'],paint:{'line-color':'#d2dde5','line-width':['interpolate',['linear'],['zoom'],14,5,17,20]},layout:{'line-cap':'round','line-join':'round'}},
+    {id:'roads',type:'line',source:'toronto','source-layer':'toronto',filter:['==','kind','road'],paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],14,3,17,16]},layout:{'line-cap':'round','line-join':'round'}},
+    {id:'buildings',type:'fill-extrusion',source:'toronto','source-layer':'toronto',filter:['==','kind','building'],paint:{'fill-extrusion-color':'#d5dfe6','fill-extrusion-height':['get','height'],'fill-extrusion-opacity':.85,'fill-extrusion-base':0}}
    ]}});
    map.on('load',()=>{
     if (!map) return;
-    if(dataURL){URL.revokeObjectURL(dataURL);dataURL=null;}
+    
     // Camera is fitted before source tiles load: avoid rendering the map twice.
     [['mccaul',[-79.39045,43.65235]],['carlton',[-79.3810642,43.6613489]]].forEach(([key,coord])=>{
      const original=document.querySelector('.map-plane [data-studio="'+key+'"]');
@@ -71,7 +60,7 @@
    });
    map.on('error',()=>{if(map && !map.loaded())fallback();});
    map.getCanvas().addEventListener('webglcontextlost',fallback);
-  } catch(error) {abandoned=true;fallback();if(map){map.remove();map=null;}console.warn('3D map unavailable; geographic fallback retained.');}
+  } catch(error) {fallback();if(map){map.remove();map=null;}console.warn('3D map unavailable; geographic fallback retained.');}
   finally {loading=false;}
  }
  let resizeQueued=false,lastWidth=innerWidth;

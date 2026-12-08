@@ -1,0 +1,24 @@
+{
+  "bounds": [
+    -79.431152,
+    43.628123,
+    -79.343262,
+    43.675818
+  ],
+  "minzoom": 12,
+  "maxzoom": 15,
+  "report": [
+    {
+      "name": "desktop",
+      "features": 26637,
+      "tiles": 162,
+      "bytes": 4012035
+    },
+    {
+      "name": "mobile",
+      "features": 8264,
+      "tiles": 162,
+      "bytes": 1262908
+    }
+  ]
+}

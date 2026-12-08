@@ -9,7 +9,7 @@ function optimize(d){
  // The shared design already uses system fonts, so these font downloads are unused.
  d.querySelectorAll('link[href*="fonts.googleapis.com"]').forEach(l=>l.remove());
  if(!d.querySelector('[class*="fa-"]'))d.querySelectorAll('link[href*="font-awesome"]').forEach(l=>l.remove());
- d.querySelectorAll('script[src^="js/map-desktop.js"]').forEach(s=>s.setAttribute('src','js/map-desktop.js?v=perf-20261208'));
+ d.querySelectorAll('script[src^="js/map-desktop.js"]').forEach(s=>s.setAttribute('src','js/map-desktop.js?v=tiles-20261208'));
  for(const img of d.querySelectorAll('img')){
   const original=img.getAttribute('data-original-src')||img.getAttribute('src'),entry=manifest[original];if(!entry)continue;
   img.setAttribute('data-original-src',original);
